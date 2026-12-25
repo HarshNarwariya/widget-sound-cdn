@@ -38345,6 +38345,19 @@ var near = (e, t) => Math.abs(e - t) < 1e-9, sameSet = (e, t) => e.length === t.
 function isValidQuestion(e) {
 	return !e || typeof e != "object" || !TYPES[e.type] || typeof e.text != "string" ? !1 : e.type === "point" || e.type === "shape" ? Array.isArray(e.answer) : e.type === "line" ? Number.isFinite(e.m) && Number.isFinite(e.c) : e.type === "parabola" ? Number.isFinite(e.a) && Number.isFinite(e.b) && Number.isFinite(e.c) : e.type === "value" && Number.isFinite(e.answer);
 }
+// src/playSelectionClick.js
+var SELECTION_CLICK = "click_004.ogg", audioByUrl = /* @__PURE__ */ new Map();
+function getSoundsBase() {
+	let e = document.querySelector("script[src*=\"/widgets/\"]");
+	if (e?.src) try {
+		return `${new URL(e.src, window.location.href).origin}/sounds`;
+	} catch {}
+	return "http://127.0.0.1:5050/sounds";
+}
+function playSelectionClick() {
+	let e = `${getSoundsBase()}/${SELECTION_CLICK}`, t = audioByUrl.get(e);
+	t || (t = new Audio(e), audioByUrl.set(e, t)), t.currentTime = 0, t.play().catch(() => {});
+}
 // src/widget.jsx
 function Widget({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 	let r = e?.questions ?? [], a = import_react.useMemo(() => r.filter(isValidQuestion), [r]), [o, s] = import_react.useState(0), [c, l] = import_react.useState([]), [u, d] = import_react.useState(""), [f, p] = import_react.useState(!1), [m, h] = import_react.useState(!1), [g, _] = import_react.useState(() => /* @__PURE__ */ new Set()), v = a[o], y = v ? TYPES[v.type] : null, b = a.length > 1, x = a.length > 0 && g.size === a.length, S = v?.type === "value", C = y ? y.need(v) : 0, w = import_react.useCallback(() => {
@@ -38364,7 +38377,7 @@ function Widget({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 		c,
 		C
 	]), O = import_react.useMemo(() => (v?.show?.length ?? 0) > 1 ? v.show : null, [v]), k = import_react.useCallback((e, t) => {
-		!v || S || f || (l((n) => n.some((n) => n[0] === e && n[1] === t) ? n.filter((n) => n[0] !== e || n[1] !== t) : C && n.length >= C ? n : [...n, [e, t]]), p(!1), h(!1));
+		!v || S || f || (l((n) => n.some((n) => n[0] === e && n[1] === t) ? (playSelectionClick(), n.filter((n) => n[0] !== e || n[1] !== t)) : C && n.length >= C ? n : (playSelectionClick(), [...n, [e, t]])), p(!1), h(!1));
 	}, [
 		v,
 		S,

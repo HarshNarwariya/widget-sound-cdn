@@ -6,6 +6,12 @@
     "thumbnail": "images/graph_image.png"
   },
   {
+    "id": "polar-radar",
+    "title": "Polar coordinates",
+    "description": "Drag, type, or slide points by radius and angle on the polar plane.",
+    "thumbnail": "images/graph_image.png"
+  },
+  {
     "id": "fractions-chocolate-lab",
     "title": "Fraction Chocolate Lab",
     "description": "Add, subtract, multiply, and divide fractions using chocolate bar models.",
