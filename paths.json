@@ -3,5 +3,10 @@
     "id": "graph-number-line",
     "title": "Graphs & the coordinate plane",
     "description": "Practice plotting points, lines, parabolas, and shapes on the coordinate plane."
+  },
+  {
+    "id": "fractions-chocolate-lab",
+    "title": "Fraction Chocolate Lab",
+    "description": "Add, subtract, multiply, and divide fractions using chocolate bar models."
   }
 ]
