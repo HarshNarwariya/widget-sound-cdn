@@ -10,5 +10,11 @@
     "title": "Fraction Chocolate Lab",
     "description": "Add, subtract, multiply, and divide fractions using chocolate bar models.",
     "thumbnail": "images/fractoins_image.png"
+  },
+  {
+    "id": "fraction-shapes",
+    "title": "Fractions with shapes",
+    "description": "Color parts of circles, grids, and polygons to match fractions.",
+    "thumbnail": "images/shapes-fractions.png"
   }
 ]

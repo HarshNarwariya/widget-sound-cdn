@@ -1,0 +1,206 @@
+[
+  {
+    "speak": [
+      "Welcome to fractions with shapes!",
+      "Tap pieces to color part of a shape, then press Check."
+    ],
+    "widget": {
+      "id": "SelectBoolean",
+      "config": {
+        "question": "A fraction like 3/4 can mean three pieces out of four equal parts of a shape.",
+        "answer": true,
+        "correct_answer_speak": "Exactly. Equal parts matter when you color a fraction of a shape.",
+        "wrong_answer_speak": "It does! The top counts pieces you take; the bottom counts equal parts in the whole.",
+        "increase_xp_on_correct_answer": 5
+      }
+    }
+  },
+  {
+    "speak": ["Let's find one half.", "Color half of this shape."],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Finding half",
+        "target_numerator": 1,
+        "target_denominator": 2,
+        "piece_layout": {
+          "type": "rects",
+          "rects": [[0, 0, 120, 60], [0, 60, 60, 60], [60, 60, 60, 60]]
+        },
+        "correct_answer_speak": "Yes! You colored one half of the shape.",
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": ["Try rows of equal pieces."],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Rows",
+        "target_numerator": 1,
+        "target_denominator": 2,
+        "piece_layout": {
+          "type": "rects",
+          "rects": [[0, 0, 120, 40], [0, 40, 60, 40], [60, 40, 60, 40], [0, 80, 120, 40]]
+        },
+        "correct_answer_speak": "Nice! Half the rows are colored.",
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": ["Now think in columns."],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Columns",
+        "target_numerator": 3,
+        "target_denominator": 8,
+        "piece_layout": {
+          "type": "rects",
+          "rects": [
+            [0, 0, 30, 120],
+            [30, 0, 30, 60],
+            [30, 60, 30, 60],
+            [60, 0, 30, 120],
+            [90, 0, 30, 60],
+            [90, 60, 30, 60]
+          ]
+        },
+        "correct_answer_speak": "Correct! That is three eighths.",
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "speak": ["Diagonal cuts make different sized pieces.", "Use area, not just piece count."],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Diagonals",
+        "target_numerator": 3,
+        "target_denominator": 4,
+        "piece_layout": {
+          "type": "polygons",
+          "polygons": [
+            [[0, 0], [120, 0], [60, 60]],
+            [[120, 0], [120, 120], [60, 60]],
+            [[120, 120], [0, 120], [60, 60]],
+            [[0, 120], [0, 0], [60, 60]]
+          ]
+        },
+        "correct_answer_speak": "Great! Three quarters of the square.",
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "speak": ["Pizza time! Color three eighths of the circle."],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Pizza",
+        "target_numerator": 3,
+        "target_denominator": 8,
+        "piece_layout": {
+          "type": "circle",
+          "sizes": [1, 1, 1, 1, 1, 1, 1, 1]
+        },
+        "correct_answer_speak": "Yum! Three slices out of eight.",
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "speak": ["These slices are not the same size.", "Five eighths means five parts of the total area."],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Uneven slices",
+        "target_numerator": 5,
+        "target_denominator": 8,
+        "piece_layout": {
+          "type": "circle",
+          "sizes": [4, 2, 1, 1]
+        },
+        "correct_answer_speak": "Correct! You matched five eighths of the area.",
+        "increase_xp_on_correct_answer": 14
+      }
+    }
+  },
+  {
+    "speak": ["A hexagon has six equal triangular sections."],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Hexagon",
+        "target_numerator": 1,
+        "target_denominator": 3,
+        "piece_layout": { "type": "hexagon" },
+        "correct_answer_speak": "Yes! One third of the hexagon.",
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "speak": ["Color three fourths using triangles."],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Triangles",
+        "target_numerator": 3,
+        "target_denominator": 4,
+        "piece_layout": {
+          "type": "polygons",
+          "polygons": [
+            [[60, 8], [90, 60], [30, 60]],
+            [[30, 60], [60, 112], [0, 112]],
+            [[90, 60], [120, 112], [60, 112]],
+            [[30, 60], [90, 60], [60, 112]]
+          ]
+        },
+        "correct_answer_speak": "Well done! Three fourths colored.",
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "speak": ["Like a chocolate bar grid.", "Color five twelfths."],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Chocolate grid",
+        "target_numerator": 5,
+        "target_denominator": 12,
+        "piece_layout": { "type": "grid", "cols": 4, "rows": 3 },
+        "correct_answer_speak": "Correct! Five pieces out of twelve.",
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "speak": ["Last one: a diamond made of triangles.", "Find five eighths."],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Diamond",
+        "target_numerator": 5,
+        "target_denominator": 8,
+        "piece_layout": {
+          "type": "polygons",
+          "polygons": [
+            [[0, 0], [60, 0], [0, 60]],
+            [[60, 0], [120, 0], [120, 60]],
+            [[120, 60], [120, 120], [60, 120]],
+            [[60, 120], [0, 120], [0, 60]],
+            [[60, 0], [120, 60], [0, 60]],
+            [[0, 60], [120, 60], [60, 120]]
+          ]
+        },
+        "correct_answer_speak": "Amazing! You finished the shape fraction lab.",
+        "increase_xp_on_correct_answer": 16
+      }
+    }
+  }
+]
