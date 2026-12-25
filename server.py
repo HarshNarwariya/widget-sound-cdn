@@ -1,5 +1,6 @@
 import json
 import os
+import re
 from pathlib import Path
 from urllib.error import HTTPError, URLError
 from urllib import request as urllib_request
@@ -10,6 +11,8 @@ from flask_cors import CORS
 HOST_ROOT = Path(__file__).resolve().parent
 WIDGETS_ROOT = HOST_ROOT / "widgets"
 SOUNDS_ROOT = HOST_ROOT / "sound-cdn"
+PATHS_ROOT = HOST_ROOT / "paths"
+PATH_ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
 
 def load_env_file(env_path: Path) -> None:
@@ -55,6 +58,27 @@ def serve_widget(asset_path: str):
 @app.get("/sounds/<path:asset_path>")
 def serve_sound(asset_path: str):
     return send_from_directory(SOUNDS_ROOT, asset_path)
+
+
+@app.get("/paths")
+def list_paths():
+    catalog_path = HOST_ROOT / "paths.json"
+    if not catalog_path.is_file():
+        return jsonify([])
+
+    return send_from_directory(HOST_ROOT, "paths.json", mimetype="application/json")
+
+
+@app.get("/paths/<path_id>")
+def serve_path(path_id: str):
+    if not PATH_ID_PATTERN.fullmatch(path_id):
+        return jsonify({"error": "Invalid path id"}), 400
+
+    file_path = PATHS_ROOT / f"{path_id}.json"
+    if not file_path.is_file():
+        return jsonify({"error": "Path not found"}), 404
+
+    return send_from_directory(PATHS_ROOT, f"{path_id}.json", mimetype="application/json")
 
 
 @app.post("/api/tts")
