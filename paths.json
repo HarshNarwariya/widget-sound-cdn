@@ -2,11 +2,13 @@
   {
     "id": "graph-number-line",
     "title": "Graphs & the coordinate plane",
-    "description": "Practice plotting points, lines, parabolas, and shapes on the coordinate plane."
+    "description": "Practice plotting points, lines, parabolas, and shapes on the coordinate plane.",
+    "thumbnail": "images/graph_image.png"
   },
   {
     "id": "fractions-chocolate-lab",
     "title": "Fraction Chocolate Lab",
-    "description": "Add, subtract, multiply, and divide fractions using chocolate bar models."
+    "description": "Add, subtract, multiply, and divide fractions using chocolate bar models.",
+    "thumbnail": "images/fractoins_image.png"
   }
 ]

@@ -11,6 +11,7 @@ from flask_cors import CORS
 HOST_ROOT = Path(__file__).resolve().parent
 WIDGETS_ROOT = HOST_ROOT / "widgets"
 SOUNDS_ROOT = HOST_ROOT / "sound-cdn"
+IMAGES_ROOT = HOST_ROOT / "images"
 PATHS_ROOT = HOST_ROOT / "paths"
 PATH_ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -58,6 +59,11 @@ def serve_widget(asset_path: str):
 @app.get("/sounds/<path:asset_path>")
 def serve_sound(asset_path: str):
     return send_from_directory(SOUNDS_ROOT, asset_path)
+
+
+@app.get("/images/<path:asset_path>")
+def serve_image(asset_path: str):
+    return send_from_directory(IMAGES_ROOT, asset_path)
 
 
 @app.get("/paths")
