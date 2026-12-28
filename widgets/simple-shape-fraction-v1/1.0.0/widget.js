@@ -9102,7 +9102,10 @@ function y({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 	function re() {
 		a(/* @__PURE__ */ new Set()), s(!1), l(!1), ne();
 	}
-	let x = !o || o && !c, S = o && c, ie = o && !c, ae = o && c && n, oe = x && !ie;
+	function x() {
+		t?.("next_step", { text: "" });
+	}
+	let S = !o || o && !c, ie = o && c, ae = o && !c, oe = e?.last_step === !0 || !n, se = o && c && n && !oe, ce = S && !ae;
 	if (r.error) return /* @__PURE__ */ g.jsx("div", {
 		className: "ssf-widget",
 		children: /* @__PURE__ */ g.jsx("p", {
@@ -9110,7 +9113,7 @@ function y({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 			children: r.error
 		})
 	});
-	let se = e?.task?.trim();
+	let le = e?.task?.trim();
 	return /* @__PURE__ */ g.jsxs("div", {
 		className: "ssf-widget",
 		children: [/* @__PURE__ */ g.jsxs("div", {
@@ -9122,7 +9125,7 @@ function y({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 				}),
 				/* @__PURE__ */ g.jsx("p", {
 					className: "ssf-widget__task",
-					children: se || /* @__PURE__ */ g.jsxs(g.Fragment, { children: [
+					children: le || /* @__PURE__ */ g.jsxs(g.Fragment, { children: [
 						"Tap pieces to color ",
 						/* @__PURE__ */ g.jsx(v, {
 							n: r.n,
@@ -9140,7 +9143,7 @@ function y({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 							return n.has(e) ? n.delete(e) : n.add(e), n;
 						}), o && !c && (s(!1), l(!1)), ne());
 					},
-					disabled: S,
+					disabled: ie,
 					feedbackClass: ee
 				}),
 				/* @__PURE__ */ g.jsx("p", {
@@ -9159,7 +9162,7 @@ function y({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 			}), /* @__PURE__ */ g.jsxs("div", {
 				className: "ssf-widget__primary-slot",
 				children: [
-					oe && /* @__PURE__ */ g.jsx("button", {
+					ce && /* @__PURE__ */ g.jsx("button", {
 						type: "button",
 						className: "ssf-widget__check ssf-widget__primary-action",
 						onClick: function() {
@@ -9177,7 +9180,7 @@ function y({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 						},
 						children: "Check"
 					}),
-					ie && /* @__PURE__ */ g.jsx("button", {
+					ae && /* @__PURE__ */ g.jsx("button", {
 						type: "button",
 						className: "ssf-widget__try-again ssf-widget__primary-action",
 						onClick: function() {
@@ -9185,12 +9188,16 @@ function y({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 						},
 						children: "Try again"
 					}),
-					ae && /* @__PURE__ */ g.jsx("button", {
+					se && /* @__PURE__ */ g.jsx("button", {
 						type: "button",
 						className: "ssf-widget__try-again ssf-widget__primary-action",
-						onClick: function() {
-							t?.("next_step", { text: "" });
-						},
+						onClick: x,
+						children: e?.continue_label ?? "Continue"
+					}),
+					o && c && oe && /* @__PURE__ */ g.jsx("button", {
+						type: "button",
+						className: "ssf-widget__try-again ssf-widget__primary-action",
+						onClick: x,
 						children: e?.continue_label ?? "Continue"
 					})
 				]

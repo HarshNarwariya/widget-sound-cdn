@@ -8994,9 +8994,12 @@ function h({ variant: e }) {
 	});
 }
 function g({ config: e, onEvent: t, hasNextStep: n = !1 }) {
-	let [r, i] = u.useState(null), [a, o] = u.useState(!1), [s, c] = u.useState(!1);
-	function l() {
-		i(null), o(!1), c(!1);
+	let r = e?.last_step === !0 || !n, i = String(e?.continue_label ?? "").trim() || "Continue", [a, o] = u.useState(null), [s, c] = u.useState(!1), [l, d] = u.useState(!1);
+	function f() {
+		o(null), c(!1), d(!1);
+	}
+	function g() {
+		t?.("next_step", { text: "" });
 	}
 	return /* @__PURE__ */ p.jsxs("div", {
 		className: "select-boolean-widget",
@@ -9013,13 +9016,13 @@ function g({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 					type: "button",
 					className: function(e, t) {
 						let n = ["select-boolean-widget__option", `select-boolean-widget__option--${t}`];
-						return a ? (s && e === r && n.push("select-boolean-widget__option--correct"), !s && e === r && n.push("select-boolean-widget__option--wrong", "select-boolean-widget__option--shake")) : r === e && n.push("select-boolean-widget__option--selected"), n.join(" ");
+						return s ? (l && e === a && n.push("select-boolean-widget__option--correct"), !l && e === a && n.push("select-boolean-widget__option--wrong", "select-boolean-widget__option--shake")) : a === e && n.push("select-boolean-widget__option--selected"), n.join(" ");
 					}(e, n),
 					onClick: () => function(e) {
-						a || i(e);
+						s || o(e);
 					}(e),
-					disabled: a,
-					"aria-pressed": r === e,
+					disabled: s,
+					"aria-pressed": a === e,
 					children: [/* @__PURE__ */ p.jsx(h, { variant: n }), /* @__PURE__ */ p.jsx("span", {
 						className: "select-boolean-widget__label",
 						children: t
@@ -9029,54 +9032,59 @@ function g({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 		}), /* @__PURE__ */ p.jsxs("footer", {
 			className: [
 				"select-boolean-widget__footer",
-				a ? "" : "select-boolean-widget__footer--check-only",
-				a && s ? "select-boolean-widget__footer--correct" : "",
-				a && s && !n ? "select-boolean-widget__footer--correct-solo" : ""
+				s ? "" : "select-boolean-widget__footer--check-only",
+				s && l ? "select-boolean-widget__footer--correct" : "",
+				s && l && r ? "select-boolean-widget__footer--check-only" : "",
+				s && l && !r && !n ? "select-boolean-widget__footer--correct-solo" : ""
 			].filter(Boolean).join(" "),
 			children: [
-				a && !s && /* @__PURE__ */ p.jsx("button", {
+				s && !l && /* @__PURE__ */ p.jsx("button", {
 					type: "button",
 					className: "select-boolean-widget__help",
 					children: "Get help"
 				}),
-				a && s && /* @__PURE__ */ p.jsx("button", {
+				s && l && !r && /* @__PURE__ */ p.jsx("button", {
 					type: "button",
 					className: "select-boolean-widget__help",
-					onClick: l,
+					onClick: f,
 					children: "Try again"
 				}),
-				(!a || a && !s || a && s && n) && /* @__PURE__ */ p.jsxs("div", {
+				(!s || s && !l || s && l) && /* @__PURE__ */ p.jsxs("div", {
 					className: "select-boolean-widget__primary-slot",
 					children: [
-						!a && /* @__PURE__ */ p.jsx("button", {
+						!s && /* @__PURE__ */ p.jsx("button", {
 							type: "button",
 							className: "select-boolean-widget__check select-boolean-widget__primary-action",
-							disabled: r === null,
+							disabled: a === null,
 							onClick: function() {
-								if (r === null || a) return;
-								let n = r === e?.answer, i = n ? e?.correct_answer_speak ?? "" : e?.wrong_answer_speak ?? "";
-								if (o(!0), c(n), t?.("speak", { text: i }), n) {
-									t?.("correct_answer", { text: i });
+								if (a === null || s) return;
+								let n = a === e?.answer, r = n ? e?.correct_answer_speak ?? "" : e?.wrong_answer_speak ?? "";
+								if (c(!0), d(n), t?.("speak", { text: r }), n) {
+									t?.("correct_answer", { text: r });
 									let n = Number(e?.increase_xp_on_correct_answer);
 									Number.isFinite(n) && n > 0 && t?.("increase_xp", { amount: n });
-								} else t?.("wrong_answer", { text: i });
+								} else t?.("wrong_answer", { text: r });
 							},
 							children: "Check"
 						}, "check"),
-						a && !s && /* @__PURE__ */ p.jsx("button", {
+						s && !l && /* @__PURE__ */ p.jsx("button", {
 							type: "button",
 							className: "select-boolean-widget__try-again select-boolean-widget__primary-action",
-							onClick: l,
+							onClick: f,
 							children: "Try again"
 						}, "try-again"),
-						a && s && n && /* @__PURE__ */ p.jsx("button", {
+						s && l && n && /* @__PURE__ */ p.jsx("button", {
 							type: "button",
 							className: "select-boolean-widget__try-again select-boolean-widget__primary-action",
-							onClick: function() {
-								t?.("next_step", { text: "" });
-							},
+							onClick: g,
 							children: "Next"
-						}, "next")
+						}, "next"),
+						s && l && r && /* @__PURE__ */ p.jsx("button", {
+							type: "button",
+							className: "select-boolean-widget__try-again select-boolean-widget__primary-action",
+							onClick: g,
+							children: i
+						}, "continue")
 					]
 				})
 			]

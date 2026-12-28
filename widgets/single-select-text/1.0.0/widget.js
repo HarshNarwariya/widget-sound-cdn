@@ -8958,9 +8958,12 @@ function m({ filled: e }) {
 	});
 }
 function h({ config: e, onEvent: t, hasNextStep: n = !1 }) {
-	let [r, i] = u.useState(null), [a, o] = u.useState(!1), [s, c] = u.useState(!1), l = e?.option ?? [], d = e?.answer;
-	function f() {
-		i(null), o(!1), c(!1);
+	let r = e?.last_step === !0 || !n, i = String(e?.continue_label ?? "").trim() || "Continue", [a, o] = u.useState(null), [s, c] = u.useState(!1), [l, d] = u.useState(!1), f = e?.option ?? [], h = e?.answer;
+	function g() {
+		o(null), c(!1), d(!1);
+	}
+	function _() {
+		t?.("next_step", { text: "" });
 	}
 	return /* @__PURE__ */ p.jsxs("div", {
 		className: "single-select-widget",
@@ -8971,52 +8974,53 @@ function h({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 				children: e?.question
 			}), /* @__PURE__ */ p.jsx("div", {
 				className: "single-select-widget__options",
-				children: l.map((e, t) => /* @__PURE__ */ p.jsxs("button", {
+				children: f.map((e, t) => /* @__PURE__ */ p.jsxs("button", {
 					type: "button",
 					className: function(e) {
 						let t = ["single-select-widget__option"];
-						return a ? (s && e === r && t.push("single-select-widget__option--correct"), !s && e === r && t.push("single-select-widget__option--wrong", "single-select-widget__option--shake")) : r === e && t.push("single-select-widget__option--selected"), t.join(" ");
+						return s ? (l && e === a && t.push("single-select-widget__option--correct"), !l && e === a && t.push("single-select-widget__option--wrong", "single-select-widget__option--shake")) : a === e && t.push("single-select-widget__option--selected"), t.join(" ");
 					}(t),
 					onClick: () => function(e) {
-						a || i(e);
+						s || o(e);
 					}(t),
-					disabled: a,
+					disabled: s,
 					children: [/* @__PURE__ */ p.jsx("span", {
 						className: "single-select-widget__option-label",
 						children: e.text
-					}), /* @__PURE__ */ p.jsx(m, { filled: a ? t === r : r === t })]
+					}), /* @__PURE__ */ p.jsx(m, { filled: s ? t === a : a === t })]
 				}, `${e.text}-${t}`))
 			})]
 		}), /* @__PURE__ */ p.jsxs("footer", {
 			className: [
 				"single-select-widget__footer",
-				a ? "" : "single-select-widget__footer--check-only",
-				a && s ? "single-select-widget__footer--correct" : "",
-				a && s && !n ? "single-select-widget__footer--correct-solo" : ""
+				s ? "" : "single-select-widget__footer--check-only",
+				s && l ? "single-select-widget__footer--correct" : "",
+				s && l && r ? "single-select-widget__footer--check-only" : "",
+				s && l && !r && !n ? "single-select-widget__footer--correct-solo" : ""
 			].filter(Boolean).join(" "),
 			children: [
-				a && !s && /* @__PURE__ */ p.jsx("button", {
+				s && !l && /* @__PURE__ */ p.jsx("button", {
 					type: "button",
 					className: "single-select-widget__help",
 					children: "Get help"
 				}),
-				a && s && /* @__PURE__ */ p.jsx("button", {
+				s && l && !r && /* @__PURE__ */ p.jsx("button", {
 					type: "button",
 					className: "single-select-widget__help",
-					onClick: f,
+					onClick: g,
 					children: "Try again"
 				}),
-				(!a || a && !s || a && s && n) && /* @__PURE__ */ p.jsxs("div", {
+				(!s || s && !l || s && l) && /* @__PURE__ */ p.jsxs("div", {
 					className: "single-select-widget__primary-slot",
 					children: [
-						!a && /* @__PURE__ */ p.jsx("button", {
+						!s && /* @__PURE__ */ p.jsx("button", {
 							type: "button",
 							className: "single-select-widget__check single-select-widget__primary-action",
-							disabled: r === null,
+							disabled: a === null,
 							onClick: function() {
-								if (r === null || a) return;
-								let n = l[r]?.speak ?? "", i = r === d;
-								if (o(!0), c(i), t?.("speak", { text: n }), i) {
+								if (a === null || s) return;
+								let n = f[a]?.speak ?? "", r = a === h;
+								if (c(!0), d(r), t?.("speak", { text: n }), r) {
 									t?.("correct_answer", { text: n });
 									let r = Number(e?.increase_xp_on_correct_answer);
 									Number.isFinite(r) && r > 0 && t?.("increase_xp", { amount: r });
@@ -9024,20 +9028,24 @@ function h({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 							},
 							children: "Check"
 						}, "check"),
-						a && !s && /* @__PURE__ */ p.jsx("button", {
+						s && !l && /* @__PURE__ */ p.jsx("button", {
 							type: "button",
 							className: "single-select-widget__try-again single-select-widget__primary-action",
-							onClick: f,
+							onClick: g,
 							children: "Try again"
 						}, "try-again"),
-						a && s && n && /* @__PURE__ */ p.jsx("button", {
+						s && l && n && /* @__PURE__ */ p.jsx("button", {
 							type: "button",
 							className: "single-select-widget__try-again single-select-widget__primary-action",
-							onClick: function() {
-								t?.("next_step", { text: "" });
-							},
+							onClick: _,
 							children: "Next"
-						}, "next")
+						}, "next"),
+						s && l && r && /* @__PURE__ */ p.jsx("button", {
+							type: "button",
+							className: "single-select-widget__try-again single-select-widget__primary-action",
+							onClick: _,
+							children: i
+						}, "continue")
 					]
 				})
 			]

@@ -8952,23 +8952,26 @@ p = (/* @__PURE__ */ t(((e, t) => {
 	t.exports = f();
 })))();
 function m({ config: e, onEvent: t, hasNextStep: n = !1 }) {
-	let r = Number(e?.operand_a), i = Number(e?.operand_b), a = Number.isFinite(Number(e?.answer)) && e?.answer !== void 0 ? Number(e.answer) : r + i, [o, s] = u.useState(""), [c, l] = u.useState(!1), [d, f] = u.useState(!1), m = function(e) {
+	let r = Number(e?.operand_a), i = Number(e?.operand_b), a = Number.isFinite(Number(e?.answer)) && e?.answer !== void 0 ? Number(e.answer) : r + i, o = e?.last_step === !0 || !n, s = String(e?.continue_label ?? "").trim() || "Continue", [c, l] = u.useState(""), [d, f] = u.useState(!1), [m, h] = u.useState(!1), g = function(e) {
 		let t = String(e ?? "").trim();
 		if (t === "") return null;
 		let n = Number(t);
 		return Number.isFinite(n) ? n : null;
-	}(o), h = m !== null && !c;
-	function g() {
-		if (!h) return;
-		let n = m === a, r = n ? e?.correct_answer_speak ?? "Correct!" : e?.wrong_answer_speak ?? "Try again.";
-		if (l(!0), f(n), t?.("speak", { text: r }), n) {
+	}(c), _ = g !== null && !d;
+	function v() {
+		if (!_) return;
+		let n = g === a, r = n ? e?.correct_answer_speak ?? "Correct!" : e?.wrong_answer_speak ?? "Try again.";
+		if (f(!0), h(n), t?.("speak", { text: r }), n) {
 			t?.("correct_answer", { text: r });
 			let n = Number(e?.increase_xp_on_correct_answer);
 			Number.isFinite(n) && n > 0 && t?.("increase_xp", { amount: n });
 		} else t?.("wrong_answer", { text: r });
 	}
-	function _() {
-		s(""), l(!1), f(!1);
+	function y() {
+		l(""), f(!1), h(!1);
+	}
+	function b() {
+		t?.("next_step", { text: "" });
 	}
 	return /* @__PURE__ */ p.jsxs("div", {
 		className: "simple-addition-widget",
@@ -9003,16 +9006,16 @@ function m({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 						pattern: "[0-9]*",
 						className: function() {
 							let e = ["simple-addition-widget__input"];
-							return c && (d ? e.push("simple-addition-widget__input--correct") : e.push("simple-addition-widget__input--wrong", "simple-addition-widget__input--shake")), e.join(" ");
+							return d && (m ? e.push("simple-addition-widget__input--correct") : e.push("simple-addition-widget__input--wrong", "simple-addition-widget__input--shake")), e.join(" ");
 						}(),
-						value: o,
+						value: c,
 						onChange: (e) => {
-							c || s(e.target.value.replace(/\D/g, ""));
+							d || l(e.target.value.replace(/\D/g, ""));
 						},
 						onKeyDown: (e) => {
-							e.key === "Enter" && h && g();
+							e.key === "Enter" && _ && v();
 						},
-						disabled: c,
+						disabled: d,
 						placeholder: "?",
 						"aria-label": "Your answer"
 					})
@@ -9021,46 +9024,51 @@ function m({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 		}), /* @__PURE__ */ p.jsxs("footer", {
 			className: [
 				"simple-addition-widget__footer",
-				c ? "" : "simple-addition-widget__footer--check-only",
-				c && d ? "simple-addition-widget__footer--correct" : "",
-				c && d && !n ? "simple-addition-widget__footer--correct-solo" : ""
+				d ? "" : "simple-addition-widget__footer--check-only",
+				d && m ? "simple-addition-widget__footer--correct" : "",
+				d && m && o ? "simple-addition-widget__footer--check-only" : "",
+				d && m && !o && !n ? "simple-addition-widget__footer--correct-solo" : ""
 			].filter(Boolean).join(" "),
 			children: [
-				c && !d && /* @__PURE__ */ p.jsx("button", {
+				d && !m && /* @__PURE__ */ p.jsx("button", {
 					type: "button",
 					className: "simple-addition-widget__help",
 					children: "Get help"
 				}),
-				c && d && /* @__PURE__ */ p.jsx("button", {
+				d && m && !o && /* @__PURE__ */ p.jsx("button", {
 					type: "button",
 					className: "simple-addition-widget__help",
-					onClick: _,
+					onClick: y,
 					children: "Try again"
 				}),
-				(!c || c && !d || c && d && n) && /* @__PURE__ */ p.jsxs("div", {
+				(!d || d && !m || d && m) && /* @__PURE__ */ p.jsxs("div", {
 					className: "simple-addition-widget__primary-slot",
 					children: [
-						!c && /* @__PURE__ */ p.jsx("button", {
+						!d && /* @__PURE__ */ p.jsx("button", {
 							type: "button",
 							className: "simple-addition-widget__check simple-addition-widget__primary-action",
-							disabled: !h,
-							onClick: g,
+							disabled: !_,
+							onClick: v,
 							children: "Check"
 						}, "check"),
-						c && !d && /* @__PURE__ */ p.jsx("button", {
+						d && !m && /* @__PURE__ */ p.jsx("button", {
 							type: "button",
 							className: "simple-addition-widget__try-again simple-addition-widget__primary-action",
-							onClick: _,
+							onClick: y,
 							children: "Try again"
 						}, "try-again"),
-						c && d && n && /* @__PURE__ */ p.jsx("button", {
+						d && m && n && /* @__PURE__ */ p.jsx("button", {
 							type: "button",
 							className: "simple-addition-widget__try-again simple-addition-widget__primary-action",
-							onClick: function() {
-								t?.("next_step", { text: "" });
-							},
+							onClick: b,
 							children: "Next"
-						}, "next")
+						}, "next"),
+						d && m && o && /* @__PURE__ */ p.jsx("button", {
+							type: "button",
+							className: "simple-addition-widget__try-again simple-addition-widget__primary-action",
+							onClick: b,
+							children: s
+						}, "continue")
 					]
 				})
 			]

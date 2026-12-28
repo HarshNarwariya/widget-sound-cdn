@@ -9064,7 +9064,10 @@ function v({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 			Number.isFinite(n) && n > 0 && t?.("increase_xp", { amount: n });
 		}
 	}
-	let ae = !c && i !== "" && o !== "" && Number(o) !== 0;
+	function ae() {
+		t?.("next_step", { text: "" });
+	}
+	let oe = !c && i !== "" && o !== "" && Number(o) !== 0;
 	return r.error ? /* @__PURE__ */ m.jsx("div", {
 		className: "fca-widget",
 		children: /* @__PURE__ */ m.jsx("p", {
@@ -9100,7 +9103,7 @@ function v({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 					bottom: o,
 					onTop: a,
 					onBottom: s,
-					onEnter: () => ae && ie(),
+					onEnter: () => oe && ie(),
 					disabled: c && u,
 					label: "Your answer fraction"
 				}),
@@ -9165,7 +9168,7 @@ function v({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 					!c && /* @__PURE__ */ m.jsx("button", {
 						type: "button",
 						className: "fca-widget__check fca-widget__primary-action",
-						disabled: !ae,
+						disabled: !oe,
 						onClick: ie,
 						children: "Check"
 					}),
@@ -9180,10 +9183,14 @@ function v({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 					c && u && n && /* @__PURE__ */ m.jsx("button", {
 						type: "button",
 						className: "fca-widget__try-again fca-widget__primary-action",
-						onClick: function() {
-							t?.("next_step", { text: "" });
-						},
+						onClick: ae,
 						children: "Next"
+					}),
+					c && u && !n && /* @__PURE__ */ m.jsx("button", {
+						type: "button",
+						className: "fca-widget__try-again fca-widget__primary-action",
+						onClick: ae,
+						children: "Continue"
 					})
 				]
 			})]

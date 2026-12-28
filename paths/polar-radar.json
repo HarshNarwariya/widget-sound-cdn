@@ -296,6 +296,7 @@
     }
   },
   {
+    "last_step": true,
     "speak": [
       "Last question to wrap up polar coordinates.",
       "You've practiced distance, angle, rotation, and measurement.",
@@ -316,7 +317,8 @@
           }
         ],
         "answer": 0,
-        "increase_xp_on_correct_answer": 10
+        "increase_xp_on_correct_answer": 10,
+        "continue_label": "Continue"
       }
     }
   }

@@ -9379,8 +9379,8 @@ function ae({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 		o(b(r.points)), d(!1), m(!1), _(""), c(null), ae(""), le(b(r.points));
 	}
 	function pe() {
-		let r = e?.continue_speak?.trim();
-		r && t?.("speak", { text: r }), n && t?.("next_step", { text: "" });
+		let n = e?.continue_speak?.trim();
+		n && t?.("speak", { text: n }), t?.("next_step", { text: "" });
 	}
 	if (r.error) return /* @__PURE__ */ x.jsx("div", {
 		className: "srv-widget",
@@ -9389,7 +9389,7 @@ function ae({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 			children: r.error
 		})
 	});
-	let me = l && !p, he = l && p && n, ge = oe && !l && !me, _e = r.controls.length > 0 && !se && !l, ve = se && (n || r.continueLabel);
+	let me = l && !p, he = e?.last_step === !0 || !n, ge = l && p && n && !he, _e = l && p && he, ve = oe && !l && !me, ye = r.controls.length > 0 && !se && !l, be = se && (n || r.continueLabel);
 	return /* @__PURE__ */ x.jsxs("div", {
 		className: "srv-widget",
 		children: [/* @__PURE__ */ x.jsxs("div", {
@@ -9421,8 +9421,8 @@ function ae({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 				})
 			]
 		}), /* @__PURE__ */ x.jsxs("footer", {
-			className: ["srv-widget__footer", _e && ge ? "srv-widget__footer--split" : ""].filter(Boolean).join(" "),
-			children: [(_e || se && r.controls.length > 0) && /* @__PURE__ */ x.jsx("button", {
+			className: ["srv-widget__footer", ye && ve ? "srv-widget__footer--split" : ""].filter(Boolean).join(" "),
+			children: [(ye || se && r.controls.length > 0) && /* @__PURE__ */ x.jsx("button", {
 				type: "button",
 				className: "srv-widget__help",
 				onClick: fe,
@@ -9431,7 +9431,7 @@ function ae({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 			}), /* @__PURE__ */ x.jsxs("div", {
 				className: "srv-widget__primary-slot",
 				children: [
-					ge && /* @__PURE__ */ x.jsx("button", {
+					ve && /* @__PURE__ */ x.jsx("button", {
 						type: "button",
 						className: "srv-widget__check srv-widget__primary-action",
 						onClick: function() {
@@ -9456,13 +9456,13 @@ function ae({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 						},
 						children: "Try again"
 					}),
-					he && /* @__PURE__ */ x.jsx("button", {
+					(ge || _e) && /* @__PURE__ */ x.jsx("button", {
 						type: "button",
 						className: "srv-widget__try-again srv-widget__primary-action",
 						onClick: pe,
 						children: r.continueLabel
 					}),
-					ve && !he && /* @__PURE__ */ x.jsx("button", {
+					be && !ge && /* @__PURE__ */ x.jsx("button", {
 						type: "button",
 						className: "srv-widget__try-again srv-widget__primary-action",
 						disabled: !n,

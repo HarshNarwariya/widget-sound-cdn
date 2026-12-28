@@ -277,6 +277,7 @@
     }
   },
   {
+    "last_step": true,
     "speak": [
       "You've used bars for all four operations.",
       "Keep picturing equal pieces—that's what fractions are about."
@@ -296,7 +297,8 @@
           }
         ],
         "answer": 0,
-        "increase_xp_on_correct_answer": 10
+        "increase_xp_on_correct_answer": 10,
+        "continue_label": "Continue"
       }
     }
   }

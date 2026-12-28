@@ -351,6 +351,7 @@
     }
   },
   {
+    "last_step": true,
     "speak": [
       "You went from the origin to lines, slope, intercepts, and a parabola.",
       "On any graph: read (x, y), check if a point fits the rule, then plot."
@@ -370,7 +371,8 @@
           }
         ],
         "answer": 0,
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "continue_label": "Continue"
       }
     }
   }

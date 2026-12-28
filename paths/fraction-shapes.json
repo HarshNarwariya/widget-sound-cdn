@@ -599,6 +599,7 @@
     }
   },
   {
+    "last_step": true,
     "speak": [
       "Great job on shapes!",
       "Remember: equal parts make fractions fair."
@@ -610,7 +611,8 @@
         "answer": true,
         "correct_answer_speak": "Yes! Halves means two equal parts.",
         "wrong_answer_speak": "One half only makes sense when the two parts are equal.",
-        "increase_xp_on_correct_answer": 10
+        "increase_xp_on_correct_answer": 10,
+        "continue_label": "Continue"
       }
     }
   }

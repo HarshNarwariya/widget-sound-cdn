@@ -38385,7 +38385,7 @@ function Widget({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 		C
 	]);
 	function A() {
-		w();
+		t?.("next_step", { text: "" });
 	}
 	let j = f && m && n && (!b || x), M = f && m && !n && (!b || x), N = f && m && b && !x;
 	if (!a.length) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
@@ -38488,15 +38488,15 @@ function Widget({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 					f && !m && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						className: "simple-point-plot-graph-widget__try-again simple-point-plot-graph-widget__primary-action",
-						onClick: A,
+						onClick: function() {
+							w();
+						},
 						children: "Try again"
 					}),
 					j && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 						type: "button",
 						className: "simple-point-plot-graph-widget__try-again simple-point-plot-graph-widget__primary-action",
-						onClick: function() {
-							t?.("next_step", { text: "" });
-						},
+						onClick: A,
 						children: "Next"
 					}),
 					N && /* @__PURE__ */ import_jsx_runtime.jsx("button", {
@@ -38511,7 +38511,7 @@ function Widget({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 						type: "button",
 						className: "simple-point-plot-graph-widget__try-again simple-point-plot-graph-widget__primary-action",
 						onClick: A,
-						children: "Try again"
+						children: "Continue"
 					})
 				]
 			})]
