@@ -22,5 +22,11 @@
     "title": "Fractions with shapes",
     "description": "Color parts of circles, grids, and polygons to match fractions.",
     "thumbnail": "images/shapes-fractions.png"
+  },
+  {
+    "id": "light-reflection-refraction",
+    "title": "Light – Reflection and Refraction",
+    "description": "Drag rays and sliders to explore mirrors, lenses, refraction, and power—ten guided lab widgets.",
+    "thumbnail": "images/graph_image.png"
   }
 ]

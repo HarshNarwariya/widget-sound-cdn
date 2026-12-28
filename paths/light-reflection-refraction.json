@@ -1,0 +1,136 @@
+[
+  {
+    "speak": [
+      "Welcome to the light lab.",
+      "We'll explore reflection and refraction one interactive diagram at a time.",
+      "First: a ray reflecting off a plane mirror."
+    ],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "reflection",
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "speak": [
+      "When light enters glass from air it bends towards the normal.",
+      "Set the incidence angle so the refracted angle is about thirty degrees."
+    ],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "refraction",
+        "medium": 1.5,
+        "increase_xp_on_correct_answer": 14
+      }
+    }
+  },
+  {
+    "speak": [
+      "A plane mirror forms a virtual image.",
+      "Place the object so the image is thirty centimetres from it."
+    ],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "plane_mirror",
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": [
+      "Light can leave a denser medium into air.",
+      "Adjust the angle so the ray in air is about forty-nine degrees."
+    ],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "denser_to_rarer",
+        "medium": 1.5,
+        "increase_xp_on_correct_answer": 16
+      }
+    }
+  },
+  {
+    "speak": [
+      "Lens power tells us how strongly a lens converges light.",
+      "Find a focal length that gives plus five dioptres."
+    ],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "lens_power",
+        "increase_xp_on_correct_answer": 15
+      }
+    }
+  },
+  {
+    "speak": [
+      "A parallel-sided glass slab shifts a ray sideways.",
+      "Make the lateral shift at least six centimetres."
+    ],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "glass_slab",
+        "medium": 1.5,
+        "increase_xp_on_correct_answer": 18
+      }
+    }
+  },
+  {
+    "speak": [
+      "Concave mirrors can form real images.",
+      "Place the object to get a real image the same size as the object."
+    ],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "concave_mirror",
+        "increase_xp_on_correct_answer": 20
+      }
+    }
+  },
+  {
+    "speak": [
+      "Convex mirrors always give virtual, diminished images.",
+      "Find an object distance where the image is half the size."
+    ],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "convex_mirror",
+        "increase_xp_on_correct_answer": 18
+      }
+    }
+  },
+  {
+    "speak": [
+      "A convex lens can act as a magnifying glass.",
+      "Position the object between F and the lens."
+    ],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "convex_lens",
+        "increase_xp_on_correct_answer": 22
+      }
+    }
+  },
+  {
+    "speak": [
+      "Last one: a concave lens spreads rays apart.",
+      "Make the image one third the height of the object."
+    ],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "concave_lens",
+        "increase_xp_on_correct_answer": 25
+      }
+    }
+  }
+]
