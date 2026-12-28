@@ -76,13 +76,13 @@
             "labelPos": "right",
             "color": "#7cc4b8"
           }
-        ],
-        "continue_speak": "Next you'll plot a point yourself."
+        ]
       }
     }
   },
   {
     "speak": [
+      "Next you'll plot a point yourself.",
       "To plot (3, 150°), find the angle first, then walk out 3 units along that direction.",
       "Use the guides on the radar if it helps."
     ],
@@ -291,13 +291,13 @@
             "color": "#e8913c"
           }
         ],
-        "continue_label": "Continue",
-        "continue_speak": "Last question to wrap up polar coordinates."
+        "continue_label": "Continue"
       }
     }
   },
   {
     "speak": [
+      "Last question to wrap up polar coordinates.",
       "You've practiced distance, angle, rotation, and measurement.",
       "Polar coordinates are especially handy for circles, orbits, and radar."
     ],
