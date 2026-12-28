@@ -344,9 +344,33 @@
               "c": -4
             }
           ],
-          "correct_answer_speak": "Amazing! You've finished the lesson and drawn your first curve.",
+          "correct_answer_speak": "Amazing! You've drawn your first curve.",
           "wrong_answer_speak": "Try x = -2, 0 and 2, and work out y for each.",
           "increase_xp_on_correct_answer": 30
+        }
+      }
+    },
+    {
+      "speak": [
+        "You went from the origin to lines, slope, intercepts, and a parabola.",
+        "On any graph: read (x, y), check if a point fits the rule, then plot."
+      ],
+      "widget": {
+        "id": "SingleSelectText",
+        "config": {
+          "question": "In y = mx + c, what does c tell you?",
+          "option": [
+            {
+              "text": "Where the line crosses the y-axis",
+              "speak": "Correct! c is the y-intercept, when x is zero."
+            },
+            {
+              "text": "Where the line crosses the x-axis",
+              "speak": "That's the x-intercept. c is the y value when x = 0."
+            }
+          ],
+          "answer": 0,
+          "increase_xp_on_correct_answer": 12
         }
       }
     }

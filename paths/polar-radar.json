@@ -1,13 +1,53 @@
 [
   {
     "speak": [
-      "Welcome to polar coordinates.",
-      "A distance from the origin and an angle can locate any point on the plane."
+      "Welcome! You've probably used x and y on a graph.",
+      "Polar coordinates are another way to locate a point: how far from the origin, and at what angle."
+    ],
+    "widget": {
+      "id": "SelectBoolean",
+      "config": {
+        "question": "In polar form, do we need both a distance from the origin and an angle?",
+        "answer": true,
+        "correct_answer_speak": "Yes! Together, r and theta pin down one point.",
+        "wrong_answer_speak": "You need both: the length r and the angle theta from the positive x-axis.",
+        "increase_xp_on_correct_answer": 8
+      }
+    }
+  },
+  {
+    "speak": [
+      "We call the distance r and the angle theta.",
+      "The angle is measured counterclockwise from 0 degrees on the right."
+    ],
+    "widget": {
+      "id": "SingleSelectText",
+      "config": {
+        "question": "What does r tell you about a point?",
+        "option": [
+          {
+            "text": "How far the point is from the origin",
+            "speak": "Correct! r is the radius, or distance from the center."
+          },
+          {
+            "text": "How far the point is above the x-axis only",
+            "speak": "That's more like a y value. r is the straight-line distance from the origin."
+          }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": [
+      "Here are three example points on the polar plane.",
+      "Watch how each one is a different distance and angle from the center."
     ],
     "widget": {
       "id": "SimpleRadarV1",
       "config": {
-        "prompt": "A radial distance from the origin and an angle from 0° to 360° can specify the position of any point in the coordinate plane.",
+        "prompt": "Each dot is (r, θ): distance from the origin and angle counterclockwise from 0°.",
         "view": "full",
         "rMax": 4,
         "angleStep": 30,
@@ -16,28 +56,18 @@
         "continue_label": "Continue",
         "points": [
           { "r": 4, "theta": 60, "drag": "none", "label": true },
-          {
-            "r": 3,
-            "theta": 150,
-            "drag": "none",
-            "label": true,
-            "color": "#f4ac68"
-          },
-          {
-            "r": 2,
-            "theta": 300,
-            "drag": "none",
-            "label": true,
-            "labelPos": "right",
-            "color": "#7cc4b8"
-          }
+          { "r": 3, "theta": 150, "drag": "none", "label": true, "color": "#f4ac68" },
+          { "r": 2, "theta": 300, "drag": "none", "label": true, "labelPos": "right", "color": "#7cc4b8" }
         ],
-        "continue_speak": "Next we'll practice plotting points yourself."
+        "continue_speak": "Next you'll plot a point yourself."
       }
     }
   },
   {
-    "speak": ["Plot the point where r is 3 and the angle is 150 degrees."],
+    "speak": [
+      "To plot (3, 150°), find the angle first, then walk out 3 units along that direction.",
+      "Use the guides on the radar if it helps."
+    ],
     "widget": {
       "id": "SimpleRadarV1",
       "config": {
@@ -48,65 +78,70 @@
         "step": 1,
         "readout": false,
         "points": [
-          {
-            "r": 2,
-            "theta": 0,
-            "snapTheta": 30,
-            "target": { "r": 3, "theta": 150 }
-          }
+          { "r": 2, "theta": 0, "snapTheta": 30, "target": { "r": 3, "theta": 150 } }
         ],
-        "correct_answer_speak": "Correct! The point is three units out at 150 degrees.",
-        "wrong_answer_speak": "Check the angle first, counterclockwise from 0 degrees, then the radius.",
+        "correct_answer_speak": "Correct! Three units out at 150 degrees.",
+        "wrong_answer_speak": "Set the angle to 150 degrees counterclockwise, then set r to 3.",
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "speak": [
+      "Rotating a point around the origin changes theta but not r.",
+      "Same distance, new direction."
+    ],
+    "widget": {
+      "id": "SelectBoolean",
+      "config": {
+        "question": "If you rotate a point around the origin, does r stay the same?",
+        "answer": true,
+        "correct_answer_speak": "Right! Rotation changes the angle, not the distance from the origin.",
+        "wrong_answer_speak": "Rotation spins the point around the center. r stays fixed.",
         "increase_xp_on_correct_answer": 10
       }
     }
   },
   {
-    "speak": ["Rotate the point 60 degrees counterclockwise around the origin."],
+    "speak": ["Try it: rotate this point 60° counterclockwise."],
     "widget": {
       "id": "SimpleRadarV1",
       "config": {
-        "prompt": "Rotate the point around the origin by 60° counterclockwise.",
+        "prompt": "Rotate the point 60° counterclockwise around the origin.",
         "view": "quadrant",
         "rMax": 6,
         "angleStep": 15,
         "step": 1,
-        "points": [
-          {
-            "r": 4,
-            "theta": 0,
-            "drag": "angular",
-            "target": { "r": 4, "theta": 60 }
-          }
-        ],
-        "correct_answer_speak": "Nice! Same radius, angle moved to 60 degrees.",
-        "increase_xp_on_correct_answer": 10
+        "points": [{ "r": 4, "theta": 0, "drag": "angular", "target": { "r": 4, "theta": 60 } }],
+        "correct_answer_speak": "Nice! Same radius, angle is now 60 degrees.",
+        "wrong_answer_speak": "Keep r at 4 and increase the angle by 60 degrees.",
+        "increase_xp_on_correct_answer": 12
       }
     }
   },
   {
-    "speak": ["Keep the angle at 45 degrees.", "Move the point until it is 5 units from the origin."],
+    "speak": [
+      "Moving only along the ray changes r while theta stays fixed.",
+      "Think: farther out or closer in on the same bearing."
+    ],
     "widget": {
       "id": "SimpleRadarV1",
       "config": {
-        "prompt": "Keep the angle at 45° and move the point 5 units from the origin.",
+        "prompt": "Keep θ at 45° and move the point to r = 5.",
         "view": "quadrant",
         "step": 1,
-        "points": [
-          {
-            "r": 2,
-            "theta": 45,
-            "drag": "radial",
-            "target": { "r": 5, "theta": 45 }
-          }
-        ],
-        "correct_answer_speak": "Correct! Five units out along 45 degrees.",
-        "increase_xp_on_correct_answer": 10
+        "points": [{ "r": 2, "theta": 45, "drag": "radial", "target": { "r": 5, "theta": 45 } }],
+        "correct_answer_speak": "Correct! Five units along the 45 degree line.",
+        "wrong_answer_speak": "Lock the angle at 45 degrees, then drag until r is 5.",
+        "increase_xp_on_correct_answer": 12
       }
     }
   },
   {
-    "speak": ["Type the radius and angle instead of dragging."],
+    "speak": [
+      "You can type polar coordinates too.",
+      "Enter r and θ when you know the numbers exactly."
+    ],
     "widget": {
       "id": "SimpleRadarV1",
       "config": {
@@ -115,60 +150,69 @@
         "controls": ["fields"],
         "step": 1,
         "points": [{ "r": 1, "theta": 0, "target": { "r": 5, "theta": 15 } }],
-        "correct_answer_speak": "Correct values!",
-        "increase_xp_on_correct_answer": 12
-      }
-    }
-  },
-  {
-    "speak": ["Use the sliders or drag to match the target."],
-    "widget": {
-      "id": "SimpleRadarV1",
-      "config": {
-        "prompt": "Use the sliders to reach r = 6, θ = 70°.",
-        "view": "quadrant",
-        "angleStep": 10,
-        "step": 1,
-        "controls": ["sliders", "drag"],
-        "points": [
-          {
-            "r": 2,
-            "theta": 20,
-            "snapTheta": 10,
-            "target": { "r": 6, "theta": 70 }
-          }
-        ],
-        "correct_answer_speak": "You nailed r = 6 and θ = 70°.",
+        "correct_answer_speak": "Those values plot the point in the first quadrant.",
+        "wrong_answer_speak": "Check r = 5 and θ = 15 in the input fields.",
         "increase_xp_on_correct_answer": 12
       }
     }
   },
   {
     "speak": [
-      "Two points on the plane.",
-      "Move either one and watch the distance between them update."
+      "Sliders and dragging are two ways to set the same pair (r, θ).",
+      "Practice combining both until the point matches the target."
     ],
     "widget": {
       "id": "SimpleRadarV1",
       "config": {
-        "prompt": "Move either point and watch the distance between them.",
+        "prompt": "Reach r = 6 and θ = 70° using sliders or drag.",
+        "view": "quadrant",
+        "angleStep": 10,
+        "step": 1,
+        "controls": ["sliders", "drag"],
+        "points": [{ "r": 2, "theta": 20, "snapTheta": 10, "target": { "r": 6, "theta": 70 } }],
+        "correct_answer_speak": "Well done! r = 6 and θ = 70°.",
+        "wrong_answer_speak": "Fine-tune angle to 70, then radius to 6.",
+        "increase_xp_on_correct_answer": 14
+      }
+    }
+  },
+  {
+    "speak": [
+      "Two points in the plane have a straight-line distance between them.",
+      "In polar, each point has its own r and θ; distance is not just subtracting r values."
+    ],
+    "widget": {
+      "id": "SimpleRadarV1",
+      "config": {
+        "prompt": "Move either point and watch the distance between them update.",
         "view": "full",
         "rMax": 6,
         "step": 0.1,
         "measure": true,
         "points": [
           { "r": 3, "theta": 30, "drag": "free", "snapR": 0, "snapTheta": 0 },
-          {
-            "r": 4,
-            "theta": 120,
-            "drag": "free",
-            "snapR": 0,
-            "snapTheta": 0,
-            "color": "#e8913c"
-          }
+          { "r": 4, "theta": 120, "drag": "free", "snapR": 0, "snapTheta": 0, "color": "#e8913c" }
         ],
         "continue_label": "Continue",
-        "continue_speak": "Great work exploring polar coordinates!"
+        "continue_speak": "Last question to wrap up polar coordinates."
+      }
+    }
+  },
+  {
+    "speak": [
+      "You've practiced distance, angle, rotation, and measurement.",
+      "Polar coordinates are especially handy for circles, orbits, and radar."
+    ],
+    "widget": {
+      "id": "SingleSelectText",
+      "config": {
+        "question": "Which pair best describes a point in polar form?",
+        "option": [
+          { "text": "(r, θ)", "speak": "Correct! Radius and angle from the origin." },
+          { "text": "(x, y)", "speak": "That's Cartesian form. Polar uses distance and angle." }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 10
       }
     }
   }

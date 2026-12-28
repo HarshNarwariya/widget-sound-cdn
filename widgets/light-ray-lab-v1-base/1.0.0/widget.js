@@ -48,7 +48,7 @@ n = /* @__PURE__ */ t(((t) => {
 		return typeof e == "object" && !!e && e.$$typeof === n;
 	}
 	var re = /\/+/g;
-	function E(e, t) {
+	function ie(e, t) {
 		return typeof e == "object" && e && e.key != null ? function(e) {
 			var t = {
 				"=": "=0",
@@ -59,7 +59,7 @@ n = /* @__PURE__ */ t(((t) => {
 			});
 		}("" + e.key) : t.toString(36);
 	}
-	function ie(e, t, i, a, o) {
+	function E(e, t, i, a, o) {
 		var s = typeof e;
 		(s === "undefined" || s === "boolean") && (e = null);
 		var c = !1;
@@ -75,22 +75,22 @@ n = /* @__PURE__ */ t(((t) => {
 				case r:
 					c = !0;
 					break;
-				case f: return c = e._init, ie(c(e._payload), t, i, a, o);
+				case f: return c = e._init, E(c(e._payload), t, i, a, o);
 			}
 		}
-		if (c) return o = o(e), c = a === "" ? "." + E(e, 0) : a, te(o) ? (i = "", c != null && (i = c.replace(re, "$&/") + "/"), ie(o, t, i, "", function(e) {
+		if (c) return o = o(e), c = a === "" ? "." + ie(e, 0) : a, te(o) ? (i = "", c != null && (i = c.replace(re, "$&/") + "/"), E(o, t, i, "", function(e) {
 			return e;
 		})) : o != null && (T(o) && (o = function(e, t) {
 			return w(e.type, t, e.props);
 		}(o, i + (o.key == null || e && e.key === o.key ? "" : ("" + o.key).replace(re, "$&/") + "/") + c)), t.push(o)), 1;
 		c = 0;
 		var l = a === "" ? "." : a + ":";
-		if (te(e)) for (var u = 0; u < e.length; u++) a = e[u], s = l + E(a, u), c += ie(a, t, i, s, o);
+		if (te(e)) for (var u = 0; u < e.length; u++) a = e[u], s = l + ie(a, u), c += E(a, t, i, s, o);
 		else if (typeof (u = function(e) {
 			return typeof e != "object" || !e ? null : typeof (e = h && e[h] || e["@@iterator"]) == "function" ? e : null;
-		}(e)) == "function") for (e = u.call(e), u = 0; !(a = e.next()).done;) a = a.value, s = l + E(a, u++), c += ie(a, t, i, s, o);
+		}(e)) == "function") for (e = u.call(e), u = 0; !(a = e.next()).done;) a = a.value, s = l + ie(a, u++), c += E(a, t, i, s, o);
 		else if (s === "object") {
-			if (typeof e.then == "function") return ie(function(e) {
+			if (typeof e.then == "function") return E(function(e) {
 				switch (e.status) {
 					case "fulfilled": return e.value;
 					case "rejected": throw e.reason;
@@ -112,7 +112,7 @@ n = /* @__PURE__ */ t(((t) => {
 	function ae(e, t, n) {
 		if (e == null) return e;
 		var r = [], i = 0;
-		return ie(e, r, "", "", function(e) {
+		return E(e, r, "", "", function(e) {
 			return t.call(n, e, i++);
 		}), r;
 	}
@@ -352,7 +352,7 @@ i = /* @__PURE__ */ t(((e) => {
 			if (n(c) !== null) m = !0, x || (x = !0, T());
 			else {
 				var t = n(l);
-				t !== null && ie(ee, t.startTime - e);
+				t !== null && E(ee, t.startTime - e);
 			}
 		}
 	}
@@ -387,7 +387,7 @@ i = /* @__PURE__ */ t(((e) => {
 							if (d !== null) i = !0;
 							else {
 								var u = n(l);
-								u !== null && ie(ee, u.startTime - t), i = !1;
+								u !== null && E(ee, u.startTime - t), i = !1;
 							}
 						}
 						break e;
@@ -406,14 +406,14 @@ i = /* @__PURE__ */ t(((e) => {
 		y(w);
 	};
 	else if (typeof MessageChannel < "u") {
-		var re = new MessageChannel(), E = re.port2;
+		var re = new MessageChannel(), ie = re.port2;
 		re.port1.onmessage = w, T = function() {
-			E.postMessage(null);
+			ie.postMessage(null);
 		};
 	} else T = function() {
 		_(w, 0);
 	};
-	function ie(t, n) {
+	function E(t, n) {
 		te = _(function() {
 			t(e.unstable_now());
 		}, n);
@@ -482,7 +482,7 @@ i = /* @__PURE__ */ t(((e) => {
 			startTime: a,
 			expirationTime: s,
 			sortIndex: -1
-		}, a > o ? (r.sortIndex = a, t(l, r), n(c) === null && r === n(l) && (h ? (v(te), te = -1) : h = !0, ie(ee, a - o))) : (r.sortIndex = s, t(c, r), m || p || (m = !0, x || (x = !0, T()))), r;
+		}, a > o ? (r.sortIndex = a, t(l, r), n(c) === null && r === n(l) && (h ? (v(te), te = -1) : h = !0, E(ee, a - o))) : (r.sortIndex = s, t(c, r), m || p || (m = !0, x || (x = !0, T()))), r;
 	}, e.unstable_shouldYield = C, e.unstable_wrapCallback = function(e) {
 		var t = f;
 		return function() {
@@ -750,7 +750,7 @@ c = /* @__PURE__ */ t(((t) => {
 		}
 		return null;
 	}
-	var C = Object.assign, w = Symbol.for("react.element"), T = Symbol.for("react.transitional.element"), re = Symbol.for("react.portal"), E = Symbol.for("react.fragment"), ie = Symbol.for("react.strict_mode"), ae = Symbol.for("react.profiler"), oe = Symbol.for("react.consumer"), se = Symbol.for("react.context"), ce = Symbol.for("react.forward_ref"), le = Symbol.for("react.suspense"), ue = Symbol.for("react.suspense_list"), de = Symbol.for("react.memo"), fe = Symbol.for("react.lazy"), pe = Symbol.for("react.activity"), me = Symbol.for("react.legacy_hidden"), he = Symbol.for("react.memo_cache_sentinel"), ge = Symbol.for("react.view_transition"), _e = Symbol.for("react.recoverable"), ve = Symbol.iterator;
+	var C = Object.assign, w = Symbol.for("react.element"), T = Symbol.for("react.transitional.element"), re = Symbol.for("react.portal"), ie = Symbol.for("react.fragment"), E = Symbol.for("react.strict_mode"), ae = Symbol.for("react.profiler"), oe = Symbol.for("react.consumer"), se = Symbol.for("react.context"), ce = Symbol.for("react.forward_ref"), le = Symbol.for("react.suspense"), ue = Symbol.for("react.suspense_list"), de = Symbol.for("react.memo"), fe = Symbol.for("react.lazy"), pe = Symbol.for("react.activity"), me = Symbol.for("react.legacy_hidden"), he = Symbol.for("react.memo_cache_sentinel"), ge = Symbol.for("react.view_transition"), _e = Symbol.for("react.recoverable"), ve = Symbol.iterator;
 	function ye(e) {
 		return typeof e != "object" || !e ? null : typeof (e = ve && e[ve] || e["@@iterator"]) == "function" ? e : null;
 	}
@@ -760,9 +760,9 @@ c = /* @__PURE__ */ t(((t) => {
 		if (typeof e == "function") return e.$$typeof === be ? null : e.displayName || e.name || null;
 		if (typeof e == "string") return e;
 		switch (e) {
-			case E: return "Fragment";
+			case ie: return "Fragment";
 			case ae: return "Profiler";
-			case ie: return "StrictMode";
+			case E: return "StrictMode";
 			case le: return "Suspense";
 			case ue: return "SuspenseList";
 			case pe: return "Activity";
@@ -2059,8 +2059,8 @@ c = /* @__PURE__ */ t(((t) => {
 		}(e, n, et.current) ? 26 : e === "html" || e === "head" || e === "body" ? 27 : 5;
 		else e: switch (r) {
 			case pe: return e = ol(31, n, t, i), e.elementType = pe, e.lanes = a, e;
-			case E: return dl(n.children, i, a, t);
-			case ie:
+			case ie: return dl(n.children, i, a, t);
+			case E:
 				o = 8, i |= 24;
 				break;
 			case ae: return e = ol(12, n, t, i | 2), e.elementType = ae, e.lanes = a, e;
@@ -2529,7 +2529,7 @@ c = /* @__PURE__ */ t(((t) => {
 		}
 		function l(e, t, n, r) {
 			var a = n.type;
-			return a === E ? (e = d(e, t, n.props.children, r, n.key), of(e, n), e) : (t = t !== null && (t.elementType === a || typeof a == "object" && a && a.$$typeof === fe && Td(a) === t.type) ? i(t, n.props) : ul(n.type, n.key, n.props, null, e.mode, r), of(t, n), t.return = e, t);
+			return a === ie ? (e = d(e, t, n.props.children, r, n.key), of(e, n), e) : (t = t !== null && (t.elementType === a || typeof a == "object" && a && a.$$typeof === fe && Td(a) === t.type) ? i(t, n.props) : ul(n.type, n.key, n.props, null, e.mode, r), of(t, n), t.return = e, t);
 		}
 		function u(e, t, n, r) {
 			return t = t === null || t.tag !== 4 || t.stateNode.containerInfo !== n.containerInfo || t.stateNode.implementation !== n.implementation ? ml(n, e.mode, r) : i(t, n.children || []), t.return = e, t;
@@ -2584,13 +2584,13 @@ c = /* @__PURE__ */ t(((t) => {
 			return null;
 		}
 		function h(s, l, u, d) {
-			if (typeof u == "object" && u && u.type === E && u.key === null && u.props.ref === void 0 && (u = u.props.children), typeof u == "object" && u) {
+			if (typeof u == "object" && u && u.type === ie && u.key === null && u.props.ref === void 0 && (u = u.props.children), typeof u == "object" && u) {
 				switch (u.$$typeof) {
 					case T:
 						e: {
 							for (var g = u.key; l !== null;) {
 								if (l.key === g) {
-									if ((g = u.type) === E) {
+									if ((g = u.type) === ie) {
 										if (l.tag === 7) {
 											n(s, l.sibling), d = i(l, u.props.children), of(d, u), d.return = s, s = d;
 											break e;
@@ -2604,7 +2604,7 @@ c = /* @__PURE__ */ t(((t) => {
 								}
 								t(s, l), l = l.sibling;
 							}
-							d = u.type === E ? dl(u.props.children, s.mode, d, u.key) : ul(u.type, u.key, u.props, null, s.mode, d), of(d, u), d.return = s, s = d;
+							d = u.type === ie ? dl(u.props.children, s.mode, d, u.key) : ul(u.type, u.key, u.props, null, s.mode, d), of(d, u), d.return = s, s = d;
 						}
 						return o(s);
 					case re:
@@ -9688,7 +9688,7 @@ function T({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 		min: 0,
 		max: 80,
 		start: 20
-	}, [o, s] = u.useState(Number(e?.slider?.start ?? a.start ?? 20)), [c, l] = u.useState(Number(e?.medium ?? 1.5)), [d, f] = u.useState(!1), [p, m] = u.useState(!1), [h, g] = u.useState(""), [_, ee] = u.useState(""), [x, te] = u.useState(!1), [ne, C] = u.useState(!1), T = u.useRef(null), re = u.useRef(0), E = u.useMemo(() => function(e, t, n) {
+	}, [o, s] = u.useState(Number(e?.slider?.start ?? a.start ?? 20)), [c, l] = u.useState(Number(e?.medium ?? 1.5)), [d, f] = u.useState(!1), [p, m] = u.useState(!1), [h, g] = u.useState(""), [_, ee] = u.useState(""), [x, te] = u.useState(!1), [ne, C] = u.useState(!1), T = u.useRef(null), re = u.useRef(0), ie = u.useRef(!1), E = u.useMemo(() => function(e, t, n) {
 		let r = y(e);
 		if (r.error) return r;
 		try {
@@ -9703,40 +9703,40 @@ function T({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 		r,
 		o,
 		c
-	]), ie = e?.prompt?.trim() || i?.task || "Adjust the control and press Check.", ae = e?.hint?.trim() || i?.hint || "", oe = i?.usesMedium ?? !1;
+	]), ae = e?.prompt?.trim() || i?.task || "Adjust the control and press Check.", oe = e?.hint?.trim() || i?.hint || "", se = i?.usesMedium ?? !1;
 	u.useEffect(() => {
 		let t = Number(e?.slider?.start ?? a.start ?? 20);
-		s(t), l(Number(e?.medium ?? 1.5)), f(!1), m(!1), g(""), ee(""), te(!1);
+		s(t), l(Number(e?.medium ?? 1.5)), f(!1), m(!1), g(""), ee(""), te(!1), ie.current = !1;
 	}, [
 		e,
 		r,
 		a.start
 	]);
-	let se = u.useCallback((e = 1e400) => {
-		!E.error && T.current && S(T.current, E, e, { animateFlow: e === 1e400 && !x });
-	}, [E, x]);
+	let ce = u.useCallback((e = 1e400) => {
+		!E.error && T.current && S(T.current, E, e, { animateFlow: e === 1e400 && !ie.current });
+	}, [E]);
 	u.useEffect(() => {
-		cancelAnimationFrame(re.current), se(1e400);
+		ie.current || (cancelAnimationFrame(re.current), ce(1e400));
 	}, [
-		se,
+		ce,
 		o,
 		c
 	]);
-	function ce() {
+	function le() {
 		f(!1), m(!1), g(""), ee("");
 	}
-	function le() {
+	function ue() {
 		let t = Number(e?.slider?.start ?? a.start ?? 20);
-		s(t), l(Number(e?.medium ?? 1.5)), f(!1), m(!1), g(""), ee(""), te(!1), cancelAnimationFrame(re.current);
+		s(t), l(Number(e?.medium ?? 1.5)), f(!1), m(!1), g(""), ee(""), te(!1), ie.current = !1, cancelAnimationFrame(re.current);
 	}
-	function ue(e, t, n) {
+	function de(e, t, n) {
 		let r = new DOMPoint(t, n).matrixTransform(e.getScreenCTM().inverse());
 		return [r.x, -r.y];
 	}
-	function de() {
+	function fe() {
 		C(!1);
 	}
-	let fe = E.error ? "" : E.sc?.info || "", pe = d && p;
+	let pe = E.error ? "" : E.sc?.info || "", me = d && p;
 	return i?.error || E.error ? /* @__PURE__ */ w.jsx("div", {
 		className: "lrl-widget",
 		children: /* @__PURE__ */ w.jsx("p", {
@@ -9750,7 +9750,7 @@ function T({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 			children: [
 				/* @__PURE__ */ w.jsx("h3", {
 					className: "lrl-widget__title",
-					children: ie
+					children: ae
 				}),
 				/* @__PURE__ */ w.jsx("svg", {
 					ref: T,
@@ -9762,18 +9762,18 @@ function T({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 						let t = T.current;
 						if (!t) return;
 						C(!0), t.setPointerCapture(e.pointerId);
-						let [n, i] = ue(t, e.clientX, e.clientY);
-						s(Math.min(a.max, Math.max(a.min, b(r, n, i)))), d && ce();
+						let [n, i] = de(t, e.clientX, e.clientY);
+						s(Math.min(a.max, Math.max(a.min, b(r, n, i)))), d && le();
 					},
 					onPointerMove: function(e) {
 						if (!ne) return;
 						let t = T.current;
 						if (!t) return;
-						let [n, i] = ue(t, e.clientX, e.clientY);
+						let [n, i] = de(t, e.clientX, e.clientY);
 						s(Math.min(a.max, Math.max(a.min, b(r, n, i))));
 					},
-					onPointerUp: de,
-					onPointerCancel: de
+					onPointerUp: fe,
+					onPointerCancel: fe
 				}),
 				/* @__PURE__ */ w.jsxs("div", {
 					className: "lrl-widget__controls",
@@ -9784,18 +9784,18 @@ function T({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 							min: a.min,
 							max: a.max,
 							value: o,
-							disabled: pe,
+							disabled: me,
 							onChange: (e) => {
-								s(Number(e.target.value)), d && ce();
+								s(Number(e.target.value)), d && le();
 							}
 						})]
-					}), oe ? /* @__PURE__ */ w.jsx("select", {
+					}), se ? /* @__PURE__ */ w.jsx("select", {
 						className: "lrl-widget__medium",
 						value: c,
-						disabled: pe,
+						disabled: me,
 						"aria-label": "Medium",
 						onChange: (e) => {
-							l(Number(e.target.value)), d && ce();
+							l(Number(e.target.value)), d && le();
 						},
 						children: v.map((e) => /* @__PURE__ */ w.jsx("option", {
 							value: e.value,
@@ -9803,9 +9803,9 @@ function T({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 						}, e.value))
 					}) : null]
 				}),
-				fe ? /* @__PURE__ */ w.jsx("div", {
+				pe ? /* @__PURE__ */ w.jsx("div", {
 					className: "lrl-widget__info",
-					children: fe
+					children: pe
 				}) : null,
 				/* @__PURE__ */ w.jsx("p", {
 					className: `lrl-widget__msg ${_}`,
@@ -9826,15 +9826,16 @@ function T({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 					className: "lrl-widget__help",
 					onClick: function() {
 						if (E.error || x) return;
-						cancelAnimationFrame(re.current), te(!0);
-						let e = E.sc.steps.length, t, n = (r) => {
-							t ??= r;
-							let i = (r - t) / 2800, a = Math.min(e - 1, Math.floor(i)), o = Math.min(1, (i - a) / .65), s = o * o * (3 - 2 * o);
-							S(T.current, E, i >= e ? e : a + s, { animateFlow: !0 });
-							let c = E.sc.steps[a]?.cap ?? "";
-							g(i >= e && ae ? `${c} ${ae}` : c), ee("lrl-widget__msg--hint"), i < e ? re.current = requestAnimationFrame(n) : (te(!1), se(1e400));
+						let n = E.sc.steps[0]?.cap ?? "", r = e?.help_speak?.trim(), i = r || [n, oe].filter(Boolean).join(" ") || "Follow the animated rays on the diagram.";
+						t?.("speak", { text: i }), g(i), ee("lrl-widget__msg--hint"), cancelAnimationFrame(re.current), ie.current = !0, te(!0);
+						let a = E.sc.steps.length, o, s = (e) => {
+							o ??= e;
+							let n = (e - o) / 2800, i = Math.min(a - 1, Math.floor(n)), c = Math.min(1, (n - i) / .65), l = c * c * (3 - 2 * c);
+							S(T.current, E, n >= a ? a : i + l, { animateFlow: !0 });
+							let u = E.sc.steps[i]?.cap ?? "";
+							n < a ? g(u) : oe && (g(`Hint: ${oe}`), r && t?.("speak", { text: oe })), ee("lrl-widget__msg--hint"), n < a ? re.current = requestAnimationFrame(s) : (ie.current = !1, te(!1), ce(1e400));
 						};
-						re.current = requestAnimationFrame(n);
+						re.current = requestAnimationFrame(s);
 					},
 					disabled: x,
 					children: "Get help"
@@ -9842,7 +9843,7 @@ function T({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 				d && p && /* @__PURE__ */ w.jsx("button", {
 					type: "button",
 					className: "lrl-widget__help",
-					onClick: le,
+					onClick: ue,
 					children: "Try again"
 				}),
 				(!d || d && !p || d && p && n) && /* @__PURE__ */ w.jsxs("div", {
@@ -9865,7 +9866,7 @@ function T({ config: e, onEvent: t, hasNextStep: n = !1 }) {
 						d && !p && /* @__PURE__ */ w.jsx("button", {
 							type: "button",
 							className: "lrl-widget__try-again lrl-widget__primary-action",
-							onClick: le,
+							onClick: ue,
 							children: "Try again"
 						}, "try-again"),
 						d && p && n && /* @__PURE__ */ w.jsx("button", {

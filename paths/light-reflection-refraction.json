@@ -1,9 +1,42 @@
 [
   {
     "speak": [
-      "Welcome to the light lab.",
-      "We'll explore reflection and refraction one interactive diagram at a time.",
-      "First: a ray reflecting off a plane mirror."
+      "Welcome to Light: Reflection and Refraction.",
+      "Light travels in straight lines called rays. We'll use diagrams to see how rays bounce and bend."
+    ],
+    "widget": {
+      "id": "SelectBoolean",
+      "config": {
+        "question": "Does light usually travel in straight lines in a uniform medium?",
+        "answer": true,
+        "correct_answer_speak": "Yes! Rays are straight until they hit a surface or enter a new material.",
+        "wrong_answer_speak": "In a uniform medium, light travels in straight lines.",
+        "increase_xp_on_correct_answer": 8
+      }
+    }
+  },
+  {
+    "speak": [
+      "On a mirror, the normal is a line perpendicular to the surface.",
+      "The angle of incidence i is measured from the normal; so is the reflected angle r."
+    ],
+    "widget": {
+      "id": "SingleSelectText",
+      "config": {
+        "question": "For reflection from a plane mirror, how are i and r related?",
+        "option": [
+          { "text": "They are equal", "speak": "Correct! The law of reflection: angle of incidence equals angle of reflection." },
+          { "text": "r is always 90°", "speak": "r equals i, both measured from the normal." }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": [
+      "Try the lab: set the incidence angle so the ray makes a 50° angle with the mirror.",
+      "Remember: angle to the mirror is 90° minus the angle to the normal."
     ],
     "widget": {
       "id": "LightRayLabV1_Base",
@@ -15,8 +48,50 @@
   },
   {
     "speak": [
-      "When light enters glass from air it bends towards the normal.",
-      "Set the incidence angle so the refracted angle is about thirty degrees."
+      "A plane mirror forms a virtual image.",
+      "The image appears as far behind the mirror as the object is in front."
+    ],
+    "widget": {
+      "id": "SelectBoolean",
+      "config": {
+        "question": "Is the image in a plane mirror real (light actually meets there)?",
+        "answer": false,
+        "correct_answer_speak": "Right! The image is virtual—rays only appear to come from behind the mirror.",
+        "wrong_answer_speak": "A plane mirror gives a virtual image behind the glass.",
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": ["Place the object so the object-to-image distance is 30 cm."],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "plane_mirror",
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "speak": [
+      "When light enters glass from air it slows down and bends toward the normal.",
+      "Snell's law links the angles: sin i divided by sin r equals the refractive index n."
+    ],
+    "widget": {
+      "id": "SelectBoolean",
+      "config": {
+        "question": "When light goes from air into glass, does it bend toward the normal?",
+        "answer": true,
+        "correct_answer_speak": "Yes! It slows in the denser medium and bends closer to the normal.",
+        "wrong_answer_speak": "Entering a denser medium, the ray bends toward the normal.",
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": [
+      "Use glass with n = 1.5.",
+      "Set i so the refracted angle r is about 30°."
     ],
     "widget": {
       "id": "LightRayLabV1_Base",
@@ -29,22 +104,36 @@
   },
   {
     "speak": [
-      "A plane mirror forms a virtual image.",
-      "Place the object so the image is thirty centimetres from it."
+      "A parallel-sided slab shifts the ray sideways.",
+      "The emergent ray stays parallel to the incident ray."
     ],
     "widget": {
       "id": "LightRayLabV1_Base",
       "config": {
-        "scene": "plane_mirror",
-        "increase_xp_on_correct_answer": 10
+        "scene": "glass_slab",
+        "medium": 1.5,
+        "increase_xp_on_correct_answer": 14
       }
     }
   },
   {
     "speak": [
-      "Light can leave a denser medium into air.",
-      "Adjust the angle so the ray in air is about forty-nine degrees."
+      "Going from denser to rarer medium, light bends away from the normal.",
+      "At a large enough angle, all light can reflect back—total internal reflection."
     ],
+    "widget": {
+      "id": "SelectBoolean",
+      "config": {
+        "question": "When light leaves glass into air, does it bend away from the normal?",
+        "answer": true,
+        "correct_answer_speak": "Correct! It speeds up and bends away from the normal.",
+        "wrong_answer_speak": "Leaving a denser medium, the ray bends away from the normal.",
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": ["Light exits glass into air. Set the angle in air to about 49°."],
     "widget": {
       "id": "LightRayLabV1_Base",
       "config": {
@@ -56,8 +145,62 @@
   },
   {
     "speak": [
-      "Lens power tells us how strongly a lens converges light.",
-      "Find a focal length that gives plus five dioptres."
+      "Curved mirrors use the same ray ideas.",
+      "Concave mirrors can form real, inverted images; convex mirrors always give virtual, smaller images."
+    ],
+    "widget": {
+      "id": "SingleSelectText",
+      "config": {
+        "question": "Which mirror can form a real image on a screen?",
+        "option": [
+          { "text": "Concave mirror", "speak": "Right! Concave mirrors can converge rays to a real image." },
+          { "text": "Convex mirror", "speak": "Convex mirrors only give virtual, diminished images." }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "speak": ["Place the object at C so the real image is the same size as the object."],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "concave_mirror",
+        "increase_xp_on_correct_answer": 18
+      }
+    }
+  },
+  {
+    "speak": ["On a convex mirror, find where the image is half the size of the object."],
+    "widget": {
+      "id": "LightRayLabV1_Base",
+      "config": {
+        "scene": "convex_mirror",
+        "increase_xp_on_correct_answer": 16
+      }
+    }
+  },
+  {
+    "speak": [
+      "Lenses refract light like a stack of tiny prisms.",
+      "Convex lenses converge parallel rays; concave lenses spread them apart."
+    ],
+    "widget": {
+      "id": "SelectBoolean",
+      "config": {
+        "question": "Does a convex lens bend parallel rays toward its axis?",
+        "answer": true,
+        "correct_answer_speak": "Yes! A converging lens brings parallel rays toward the focus.",
+        "wrong_answer_speak": "Convex lenses converge light toward the principal axis.",
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": [
+      "Lens power P in dioptres is one divided by focal length in metres.",
+      "Shorter focal length means stronger convergence."
     ],
     "widget": {
       "id": "LightRayLabV1_Base",
@@ -68,68 +211,40 @@
     }
   },
   {
-    "speak": [
-      "A parallel-sided glass slab shifts a ray sideways.",
-      "Make the lateral shift at least six centimetres."
-    ],
+    "speak": ["Use a convex lens as a magnifying glass: object between F and the lens."],
     "widget": {
       "id": "LightRayLabV1_Base",
       "config": {
-        "scene": "glass_slab",
-        "medium": 1.5,
+        "scene": "convex_lens",
         "increase_xp_on_correct_answer": 18
       }
     }
   },
   {
-    "speak": [
-      "Concave mirrors can form real images.",
-      "Place the object to get a real image the same size as the object."
-    ],
+    "speak": ["A concave lens always gives a virtual, diminished image.", "Make the image one third the object height."],
     "widget": {
       "id": "LightRayLabV1_Base",
       "config": {
-        "scene": "concave_mirror",
+        "scene": "concave_lens",
         "increase_xp_on_correct_answer": 20
       }
     }
   },
   {
     "speak": [
-      "Convex mirrors always give virtual, diminished images.",
-      "Find an object distance where the image is half the size."
+      "You've met reflection, refraction, slabs, mirrors, and lenses.",
+      "Draw ray diagrams slowly—normal lines and equal angles are your friends."
     ],
     "widget": {
-      "id": "LightRayLabV1_Base",
+      "id": "SingleSelectText",
       "config": {
-        "scene": "convex_mirror",
-        "increase_xp_on_correct_answer": 18
-      }
-    }
-  },
-  {
-    "speak": [
-      "A convex lens can act as a magnifying glass.",
-      "Position the object between F and the lens."
-    ],
-    "widget": {
-      "id": "LightRayLabV1_Base",
-      "config": {
-        "scene": "convex_lens",
-        "increase_xp_on_correct_answer": 22
-      }
-    }
-  },
-  {
-    "speak": [
-      "Last one: a concave lens spreads rays apart.",
-      "Make the image one third the height of the object."
-    ],
-    "widget": {
-      "id": "LightRayLabV1_Base",
-      "config": {
-        "scene": "concave_lens",
-        "increase_xp_on_correct_answer": 25
+        "question": "What is the unit of lens power P?",
+        "option": [
+          { "text": "Dioptre (D)", "speak": "Correct! Power in dioptres is 1 over focal length in metres." },
+          { "text": "Watt (W)", "speak": "Lens power is measured in dioptres, not watts." }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 10
       }
     }
   }

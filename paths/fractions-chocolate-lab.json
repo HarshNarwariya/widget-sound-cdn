@@ -2,23 +2,57 @@
   {
     "speak": [
       "Welcome to the Fraction Chocolate Lab!",
-      "Each chocolate bar is one whole, split into equal pieces. The bottom number tells how many pieces. The top tells how many you took."
+      "Each bar is one whole. Split it into equal pieces: the bottom number counts the pieces."
     ],
     "widget": {
       "id": "SelectBoolean",
       "config": {
-        "question": "In the fraction 3/4, does the 4 mean how many pieces the bar is cut into?",
+        "question": "In the fraction 3/4, does the 4 mean how many equal pieces the bar is cut into?",
         "answer": true,
-        "correct_answer_speak": "Yes! The denominator 4 means the bar has four equal pieces.",
-        "wrong_answer_speak": "The bottom number is the denominator. It counts how many equal parts make a whole.",
+        "correct_answer_speak": "Yes! The denominator 4 means four equal parts.",
+        "wrong_answer_speak": "The bottom number is the denominator: how many equal parts make a whole.",
         "increase_xp_on_correct_answer": 8
       }
     }
   },
   {
     "speak": [
-      "Let's add two fractions.",
-      "Look at the chocolate bars for each fraction."
+      "The top number is the numerator.",
+      "It tells how many of those pieces you have."
+    ],
+    "widget": {
+      "id": "SingleSelectText",
+      "config": {
+        "question": "In 3/4, what does the 3 represent?",
+        "option": [
+          { "text": "Three pieces taken from the bar", "speak": "Correct! Three out of four pieces." },
+          { "text": "The bar is cut into three pieces", "speak": "That would be a denominator of 3. Here 3 is on top." }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": [
+      "Before adding, pieces must be the same size.",
+      "That often means making the denominators match."
+    ],
+    "widget": {
+      "id": "SelectBoolean",
+      "config": {
+        "question": "To add 1/2 and 1/4 fairly, should both fractions use the same denominator?",
+        "answer": true,
+        "correct_answer_speak": "Right! Think of fourths: one half is two fourths.",
+        "wrong_answer_speak": "You need a common denominator so you're adding the same-sized pieces.",
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": [
+      "Look at the bars for 1/2 and 1/4.",
+      "How much chocolate is shaded altogether?"
     ],
     "widget": {
       "id": "FractionChocolateQuestion",
@@ -29,7 +63,7 @@
         "operation": "+",
         "numerator_b": 1,
         "denominator_b": 4,
-        "prompt": "How much chocolate is 1/2 plus 1/4?",
+        "prompt": "How much is 1/2 + 1/4?",
         "continue_label": "Solve it"
       }
     }
@@ -37,7 +71,7 @@
   {
     "speak": [
       "Type your answer as a fraction.",
-      "You can tap Hint if you get stuck."
+      "Use Hint or Show answer if you need support."
     ],
     "widget": {
       "id": "FractionChocolateAnswer",
@@ -49,16 +83,16 @@
         "numerator_b": 1,
         "denominator_b": 4,
         "correct_answer_speak": "Correct! One half plus one fourth is three fourths.",
-        "wrong_answer_speak": "Not yet. Try making both denominators 4, then add the tops.",
-        "hint_speak": "Make both bottom numbers 4, then add the tops: 2 plus 1.",
+        "wrong_answer_speak": "Rewrite 1/2 as 2/4, then add numerators: 2 + 1 = 3 over 4.",
+        "hint_speak": "Make both denominators 4. One half is two fourths, plus one fourth.",
         "increase_xp_on_correct_answer": 12
       }
     }
   },
   {
     "speak": [
-      "Nice work!",
-      "Here's another addition problem with different denominators."
+      "Another addition with different denominators.",
+      "Convert to sixths so the pieces match."
     ],
     "widget": {
       "id": "FractionChocolateQuestion",
@@ -74,7 +108,7 @@
     }
   },
   {
-    "speak": ["Enter your fraction and check when you're ready."],
+    "speak": ["Enter your fraction and press Check when ready."],
     "widget": {
       "id": "FractionChocolateAnswer",
       "config": {
@@ -83,17 +117,30 @@
         "operation": "+",
         "numerator_b": 1,
         "denominator_b": 6,
-        "correct_answer_speak": "That's right! 2/3 plus 1/6 equals 5/6.",
-        "wrong_answer_speak": "Try converting to sixths: 2/3 is 4/6.",
+        "correct_answer_speak": "That's right! Two thirds is four sixths, plus one sixth is five sixths.",
+        "wrong_answer_speak": "Convert 2/3 to 4/6, then add 1/6 on top.",
         "increase_xp_on_correct_answer": 12
       }
     }
   },
   {
     "speak": [
-      "Now we'll subtract.",
-      "Picture taking pieces away from the first bar."
+      "Subtraction is like addition: same denominator, subtract tops.",
+      "Picture removing shaded pieces from the first bar."
     ],
+    "widget": {
+      "id": "SelectBoolean",
+      "config": {
+        "question": "For 3/4 − 1/4, can you subtract the numerators and keep the denominator?",
+        "answer": true,
+        "correct_answer_speak": "Yes! Same-sized fourths: three minus one is two fourths.",
+        "wrong_answer_speak": "When denominators match, subtract numerators and keep the bottom.",
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "speak": ["Try this subtraction on the bars."],
     "widget": {
       "id": "FractionChocolateQuestion",
       "config": {
@@ -108,7 +155,7 @@
     }
   },
   {
-    "speak": ["Same denominators make subtraction easier."],
+    "speak": ["Enter the result as a fraction."],
     "widget": {
       "id": "FractionChocolateAnswer",
       "config": {
@@ -117,16 +164,16 @@
         "operation": "−",
         "numerator_b": 1,
         "denominator_b": 4,
-        "correct_answer_speak": "Correct! Three fourths minus one fourth is one half.",
-        "wrong_answer_speak": "Subtract the top numbers and keep the bottom: 3 minus 1 over 4.",
+        "correct_answer_speak": "Correct! Three fourths minus one fourth is two fourths, or one half.",
+        "wrong_answer_speak": "Subtract tops: 3 minus 1, keep the denominator 4.",
         "increase_xp_on_correct_answer": 12
       }
     }
   },
   {
     "speak": [
-      "Multiplication time!",
-      "Multiply tops together and bottoms together."
+      "Multiplication: multiply tops together and bottoms together.",
+      "You're taking a fraction of a fraction."
     ],
     "widget": {
       "id": "FractionChocolateQuestion",
@@ -142,7 +189,7 @@
     }
   },
   {
-    "speak": ["Multiply numerator by numerator, denominator by denominator."],
+    "speak": ["Multiply numerators, multiply denominators, then simplify if you can."],
     "widget": {
       "id": "FractionChocolateAnswer",
       "config": {
@@ -151,16 +198,16 @@
         "operation": "×",
         "numerator_b": 1,
         "denominator_b": 2,
-        "correct_answer_speak": "Great! 2/3 times 1/2 equals 1/3.",
-        "wrong_answer_speak": "Multiply 2×1 on top and 3×2 on the bottom, then simplify.",
+        "correct_answer_speak": "Great! Two thirds times one half equals one third.",
+        "wrong_answer_speak": "Top: 2×1. Bottom: 3×2. Simplify the result.",
         "increase_xp_on_correct_answer": 14
       }
     }
   },
   {
     "speak": [
-      "Last one: division.",
-      "Flip the second fraction, then multiply."
+      "Division: flip the second fraction, then multiply.",
+      "Dividing by one fourth is the same as multiplying by four."
     ],
     "widget": {
       "id": "FractionChocolateQuestion",
@@ -176,7 +223,7 @@
     }
   },
   {
-    "speak": ["Flip 1/4 to 4/1, then multiply."],
+    "speak": ["Flip 1/4 to 4/1 and multiply."],
     "widget": {
       "id": "FractionChocolateAnswer",
       "config": {
@@ -185,30 +232,24 @@
         "operation": "÷",
         "numerator_b": 1,
         "denominator_b": 4,
-        "correct_answer_speak": "Awesome! One half divided by one fourth is 2.",
-        "wrong_answer_speak": "Dividing by 1/4 is the same as multiplying by 4.",
+        "correct_answer_speak": "Awesome! One half divided by one fourth equals 2.",
+        "wrong_answer_speak": "Multiply 1/2 by 4/1.",
         "increase_xp_on_correct_answer": 15
       }
     }
   },
   {
     "speak": [
-      "You finished the Fraction Chocolate Lab!",
-      "Keep practicing with bars in your head — they really help."
+      "You've used bars for all four operations.",
+      "Keep picturing equal pieces—that's what fractions are about."
     ],
     "widget": {
       "id": "SingleSelectText",
       "config": {
         "question": "What do we call the bottom number of a fraction?",
         "option": [
-          {
-            "text": "Denominator",
-            "speak": "Correct! The denominator tells how many equal parts make a whole."
-          },
-          {
-            "text": "Numerator",
-            "speak": "The numerator is the top number. The bottom is the denominator."
-          }
+          { "text": "Denominator", "speak": "Correct! It counts equal parts in the whole." },
+          { "text": "Numerator", "speak": "The numerator is on top. The bottom is the denominator." }
         ],
         "answer": 0,
         "increase_xp_on_correct_answer": 10
