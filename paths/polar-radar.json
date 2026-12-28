@@ -55,9 +55,27 @@
         "readout": false,
         "continue_label": "Continue",
         "points": [
-          { "r": 4, "theta": 60, "drag": "none", "label": true },
-          { "r": 3, "theta": 150, "drag": "none", "label": true, "color": "#f4ac68" },
-          { "r": 2, "theta": 300, "drag": "none", "label": true, "labelPos": "right", "color": "#7cc4b8" }
+          {
+            "r": 4,
+            "theta": 60,
+            "drag": "none",
+            "label": true
+          },
+          {
+            "r": 3,
+            "theta": 150,
+            "drag": "none",
+            "label": true,
+            "color": "#f4ac68"
+          },
+          {
+            "r": 2,
+            "theta": 300,
+            "drag": "none",
+            "label": true,
+            "labelPos": "right",
+            "color": "#7cc4b8"
+          }
         ],
         "continue_speak": "Next you'll plot a point yourself."
       }
@@ -78,11 +96,22 @@
         "step": 1,
         "readout": false,
         "points": [
-          { "r": 2, "theta": 0, "snapTheta": 30, "target": { "r": 3, "theta": 150 } }
+          {
+            "r": 2,
+            "theta": 0,
+            "snapTheta": 30,
+            "target": {
+              "r": 3,
+              "theta": 150
+            }
+          }
         ],
         "correct_answer_speak": "Correct! Three units out at 150 degrees.",
         "wrong_answer_speak": "Set the angle to 150 degrees counterclockwise, then set r to 3.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "controls": [
+          "drag"
+        ]
       }
     }
   },
@@ -103,7 +132,9 @@
     }
   },
   {
-    "speak": ["Try it: rotate this point 60° counterclockwise."],
+    "speak": [
+      "Try it: rotate this point 60° counterclockwise."
+    ],
     "widget": {
       "id": "SimpleRadarV1",
       "config": {
@@ -112,10 +143,24 @@
         "rMax": 6,
         "angleStep": 15,
         "step": 1,
-        "points": [{ "r": 4, "theta": 0, "drag": "angular", "target": { "r": 4, "theta": 60 } }],
+        "points": [
+          {
+            "r": 4,
+            "theta": 0,
+            "drag": "angular",
+            "target": {
+              "r": 4,
+              "theta": 60
+            }
+          }
+        ],
         "correct_answer_speak": "Nice! Same radius, angle is now 60 degrees.",
         "wrong_answer_speak": "Keep r at 4 and increase the angle by 60 degrees.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "readout": false,
+        "controls": [
+          "drag"
+        ]
       }
     }
   },
@@ -130,10 +175,24 @@
         "prompt": "Keep θ at 45° and move the point to r = 5.",
         "view": "quadrant",
         "step": 1,
-        "points": [{ "r": 2, "theta": 45, "drag": "radial", "target": { "r": 5, "theta": 45 } }],
+        "points": [
+          {
+            "r": 2,
+            "theta": 45,
+            "drag": "radial",
+            "target": {
+              "r": 5,
+              "theta": 45
+            }
+          }
+        ],
         "correct_answer_speak": "Correct! Five units along the 45 degree line.",
         "wrong_answer_speak": "Lock the angle at 45 degrees, then drag until r is 5.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "readout": false,
+        "controls": [
+          "drag"
+        ]
       }
     }
   },
@@ -147,12 +206,24 @@
       "config": {
         "prompt": "Enter r = 5 and θ = 15°.",
         "view": "quadrant",
-        "controls": ["fields"],
+        "controls": [
+          "fields"
+        ],
         "step": 1,
-        "points": [{ "r": 1, "theta": 0, "target": { "r": 5, "theta": 15 } }],
+        "points": [
+          {
+            "r": 1,
+            "theta": 0,
+            "target": {
+              "r": 5,
+              "theta": 15
+            }
+          }
+        ],
         "correct_answer_speak": "Those values plot the point in the first quadrant.",
         "wrong_answer_speak": "Check r = 5 and θ = 15 in the input fields.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "readout": false
       }
     }
   },
@@ -168,11 +239,25 @@
         "view": "quadrant",
         "angleStep": 10,
         "step": 1,
-        "controls": ["sliders", "drag"],
-        "points": [{ "r": 2, "theta": 20, "snapTheta": 10, "target": { "r": 6, "theta": 70 } }],
+        "controls": [
+          "sliders",
+          "drag"
+        ],
+        "points": [
+          {
+            "r": 2,
+            "theta": 20,
+            "snapTheta": 10,
+            "target": {
+              "r": 6,
+              "theta": 70
+            }
+          }
+        ],
         "correct_answer_speak": "Well done! r = 6 and θ = 70°.",
         "wrong_answer_speak": "Fine-tune angle to 70, then radius to 6.",
-        "increase_xp_on_correct_answer": 14
+        "increase_xp_on_correct_answer": 14,
+        "readout": false
       }
     }
   },
@@ -190,8 +275,21 @@
         "step": 0.1,
         "measure": true,
         "points": [
-          { "r": 3, "theta": 30, "drag": "free", "snapR": 0, "snapTheta": 0 },
-          { "r": 4, "theta": 120, "drag": "free", "snapR": 0, "snapTheta": 0, "color": "#e8913c" }
+          {
+            "r": 3,
+            "theta": 30,
+            "drag": "free",
+            "snapR": 0,
+            "snapTheta": 0
+          },
+          {
+            "r": 4,
+            "theta": 120,
+            "drag": "free",
+            "snapR": 0,
+            "snapTheta": 0,
+            "color": "#e8913c"
+          }
         ],
         "continue_label": "Continue",
         "continue_speak": "Last question to wrap up polar coordinates."
@@ -208,8 +306,14 @@
       "config": {
         "question": "Which pair best describes a point in polar form?",
         "option": [
-          { "text": "(r, θ)", "speak": "Correct! Radius and angle from the origin." },
-          { "text": "(x, y)", "speak": "That's Cartesian form. Polar uses distance and angle." }
+          {
+            "text": "(r, θ)",
+            "speak": "Correct! Radius and angle from the origin."
+          },
+          {
+            "text": "(x, y)",
+            "speak": "That's Cartesian form. Polar uses distance and angle."
+          }
         ],
         "answer": 0,
         "increase_xp_on_correct_answer": 10

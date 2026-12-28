@@ -25,8 +25,14 @@
       "config": {
         "question": "If you color 1 part out of 2 equal parts, what fraction is shaded?",
         "option": [
-          { "text": "1/2", "speak": "Correct! One half of the shape." },
-          { "text": "2/1", "speak": "Flip it: one piece out of two is 1/2." }
+          {
+            "text": "1/2",
+            "speak": "Correct! One half of the shape."
+          },
+          {
+            "text": "2/1",
+            "speak": "Flip it: one piece out of two is 1/2."
+          }
         ],
         "answer": 0,
         "increase_xp_on_correct_answer": 10
@@ -46,11 +52,34 @@
         "target_denominator": 2,
         "piece_layout": {
           "type": "rects",
-          "rects": [[0, 0, 120, 60], [0, 60, 60, 60], [60, 60, 60, 60]]
+          "rects": [
+            [
+              0,
+              0,
+              120,
+              60
+            ],
+            [
+              0,
+              60,
+              60,
+              60
+            ],
+            [
+              60,
+              60,
+              60,
+              60
+            ]
+          ]
         },
         "correct_answer_speak": "Yes! You shaded one half of the shape.",
         "wrong_answer_speak": "Half the total area should be colored.",
-        "increase_xp_on_correct_answer": 10
+        "increase_xp_on_correct_answer": 10,
+        "wrong_answer_speak_too_little": "Half the total area should be colored.",
+        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
+        "task": "Tap pieces until 1/2 of the shape is colored.",
+        "continue_label": "Next"
       }
     }
   },
@@ -67,11 +96,40 @@
         "target_denominator": 2,
         "piece_layout": {
           "type": "rects",
-          "rects": [[0, 0, 120, 40], [0, 40, 60, 40], [60, 40, 60, 40], [0, 80, 120, 40]]
+          "rects": [
+            [
+              0,
+              0,
+              120,
+              40
+            ],
+            [
+              0,
+              40,
+              60,
+              40
+            ],
+            [
+              60,
+              40,
+              60,
+              40
+            ],
+            [
+              0,
+              80,
+              120,
+              40
+            ]
+          ]
         },
         "correct_answer_speak": "Nice! Half the area is shaded.",
         "wrong_answer_speak": "Color until half of the whole shape is covered.",
-        "increase_xp_on_correct_answer": 10
+        "increase_xp_on_correct_answer": 10,
+        "wrong_answer_speak_too_little": "Color until half of the whole shape is covered.",
+        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
+        "task": "Tap pieces until 1/2 of the shape is colored.",
+        "continue_label": "Next"
       }
     }
   },
@@ -92,7 +150,9 @@
     }
   },
   {
-    "speak": ["Color three eighths of this shape."],
+    "speak": [
+      "Color three eighths of this shape."
+    ],
     "widget": {
       "id": "SimpleShapeFractionV1",
       "config": {
@@ -102,13 +162,51 @@
         "piece_layout": {
           "type": "rects",
           "rects": [
-            [0, 0, 30, 120], [30, 0, 30, 60], [30, 60, 30, 60],
-            [60, 0, 30, 120], [90, 0, 30, 60], [90, 60, 30, 60]
+            [
+              0,
+              0,
+              30,
+              120
+            ],
+            [
+              30,
+              0,
+              30,
+              60
+            ],
+            [
+              30,
+              60,
+              30,
+              60
+            ],
+            [
+              60,
+              0,
+              30,
+              120
+            ],
+            [
+              90,
+              0,
+              30,
+              60
+            ],
+            [
+              90,
+              60,
+              30,
+              60
+            ]
           ]
         },
         "correct_answer_speak": "Correct! Three eighths of the area.",
         "wrong_answer_speak": "Shade three equal parts out of eight.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "wrong_answer_speak_too_little": "Shade three equal parts out of eight.",
+        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
+        "task": "Tap pieces until 3/8 of the shape is colored.",
+        "continue_label": "Next"
       }
     }
   },
@@ -126,30 +224,105 @@
         "piece_layout": {
           "type": "polygons",
           "polygons": [
-            [[0, 0], [120, 0], [60, 60]],
-            [[120, 0], [120, 120], [60, 60]],
-            [[120, 120], [0, 120], [60, 60]],
-            [[0, 120], [0, 0], [60, 60]]
+            [
+              [
+                0,
+                0
+              ],
+              [
+                120,
+                0
+              ],
+              [
+                60,
+                60
+              ]
+            ],
+            [
+              [
+                120,
+                0
+              ],
+              [
+                120,
+                120
+              ],
+              [
+                60,
+                60
+              ]
+            ],
+            [
+              [
+                120,
+                120
+              ],
+              [
+                0,
+                120
+              ],
+              [
+                60,
+                60
+              ]
+            ],
+            [
+              [
+                0,
+                120
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                60,
+                60
+              ]
+            ]
           ]
         },
         "correct_answer_speak": "Great! Three quarters of the square.",
         "wrong_answer_speak": "Shade three of the four equal triangles.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "wrong_answer_speak_too_little": "Shade three of the four equal triangles.",
+        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
+        "task": "Tap pieces until 3/4 of the shape is colored.",
+        "continue_label": "Next"
       }
     }
   },
   {
-    "speak": ["On a circle, equal slices mean equal angles.", "Color three eighths of the pizza."],
+    "speak": [
+      "On a circle, equal slices mean equal angles.",
+      "Color three eighths of the pizza."
+    ],
     "widget": {
       "id": "SimpleShapeFractionV1",
       "config": {
         "title": "Pizza",
         "target_numerator": 3,
         "target_denominator": 8,
-        "piece_layout": { "type": "circle", "sizes": [1, 1, 1, 1, 1, 1, 1, 1] },
+        "piece_layout": {
+          "type": "circle",
+          "sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
         "correct_answer_speak": "Yum! Three slices out of eight.",
         "wrong_answer_speak": "Select three equal slices.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "wrong_answer_speak_too_little": "Select three equal slices.",
+        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
+        "task": "Tap pieces until 3/8 of the shape is colored.",
+        "continue_label": "Next"
       }
     }
   },
@@ -164,30 +337,54 @@
         "title": "Uneven slices",
         "target_numerator": 5,
         "target_denominator": 8,
-        "piece_layout": { "type": "circle", "sizes": [4, 2, 1, 1] },
+        "piece_layout": {
+          "type": "circle",
+          "sizes": [
+            4,
+            2,
+            1,
+            1
+          ]
+        },
         "correct_answer_speak": "Correct! Five eighths of the total area.",
         "wrong_answer_speak": "Match five eighths of the circle's area.",
-        "increase_xp_on_correct_answer": 14
+        "increase_xp_on_correct_answer": 14,
+        "wrong_answer_speak_too_little": "Match five eighths of the circle's area.",
+        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
+        "task": "Tap pieces until 5/8 of the shape is colored.",
+        "continue_label": "Next"
       }
     }
   },
   {
-    "speak": ["A regular hexagon splits into six equal triangles.", "Color one third of it."],
+    "speak": [
+      "A regular hexagon splits into six equal triangles.",
+      "Color one third of it."
+    ],
     "widget": {
       "id": "SimpleShapeFractionV1",
       "config": {
         "title": "Hexagon",
         "target_numerator": 1,
         "target_denominator": 3,
-        "piece_layout": { "type": "hexagon" },
+        "piece_layout": {
+          "type": "hexagon"
+        },
         "correct_answer_speak": "Yes! One third of the hexagon.",
         "wrong_answer_speak": "Shade two of the six equal triangles—that's one third.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "wrong_answer_speak_too_little": "Shade two of the six equal triangles—that's one third.",
+        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
+        "task": "Tap pieces until 1/3 of the shape is colored.",
+        "continue_label": "Next"
       }
     }
   },
   {
-    "speak": ["Triangles can tile a shape too.", "Color three fourths."],
+    "speak": [
+      "Triangles can tile a shape too.",
+      "Color three fourths."
+    ],
     "widget": {
       "id": "SimpleShapeFractionV1",
       "config": {
@@ -197,30 +394,97 @@
         "piece_layout": {
           "type": "polygons",
           "polygons": [
-            [[60, 8], [90, 60], [30, 60]],
-            [[30, 60], [60, 112], [0, 112]],
-            [[90, 60], [120, 112], [60, 112]],
-            [[30, 60], [90, 60], [60, 112]]
+            [
+              [
+                60,
+                8
+              ],
+              [
+                90,
+                60
+              ],
+              [
+                30,
+                60
+              ]
+            ],
+            [
+              [
+                30,
+                60
+              ],
+              [
+                60,
+                112
+              ],
+              [
+                0,
+                112
+              ]
+            ],
+            [
+              [
+                90,
+                60
+              ],
+              [
+                120,
+                112
+              ],
+              [
+                60,
+                112
+              ]
+            ],
+            [
+              [
+                30,
+                60
+              ],
+              [
+                90,
+                60
+              ],
+              [
+                60,
+                112
+              ]
+            ]
           ]
         },
         "correct_answer_speak": "Well done! Three fourths colored.",
         "wrong_answer_speak": "Shade three of the four regions.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "wrong_answer_speak_too_little": "Shade three of the four regions.",
+        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
+        "task": "Tap pieces until 3/4 of the shape is colored.",
+        "continue_label": "Next"
       }
     }
   },
   {
-    "speak": ["A grid is like a chocolate bar.", "Color five twelfths."],
+    "speak": [
+      "A grid is like a chocolate bar.",
+      "Color five twelfths."
+    ],
     "widget": {
       "id": "SimpleShapeFractionV1",
       "config": {
         "title": "Chocolate grid",
         "target_numerator": 5,
         "target_denominator": 12,
-        "piece_layout": { "type": "grid", "cols": 4, "rows": 3 },
+        "piece_layout": {
+          "type": "grid",
+          "cols": 4,
+          "rows": 3
+        },
         "correct_answer_speak": "Correct! Five cells out of twelve.",
         "wrong_answer_speak": "Shade five of the twelve equal squares.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "wrong_answer_speak_too_little": "Shade five of the twelve equal squares.",
+        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
+        "task": "Tap pieces until 5/12 of the shape is colored.",
+        "continue_label": "Next"
       }
     }
   },
@@ -238,19 +502,107 @@
         "piece_layout": {
           "type": "polygons",
           "polygons": [
-            [[0, 0], [60, 0], [0, 60]], [[60, 0], [120, 0], [120, 60]],
-            [[120, 60], [120, 120], [60, 120]], [[60, 120], [0, 120], [0, 60]],
-            [[60, 0], [120, 60], [0, 60]], [[0, 60], [120, 60], [60, 120]]
+            [
+              [
+                0,
+                0
+              ],
+              [
+                60,
+                0
+              ],
+              [
+                0,
+                60
+              ]
+            ],
+            [
+              [
+                60,
+                0
+              ],
+              [
+                120,
+                0
+              ],
+              [
+                120,
+                60
+              ]
+            ],
+            [
+              [
+                120,
+                60
+              ],
+              [
+                120,
+                120
+              ],
+              [
+                60,
+                120
+              ]
+            ],
+            [
+              [
+                60,
+                120
+              ],
+              [
+                0,
+                120
+              ],
+              [
+                0,
+                60
+              ]
+            ],
+            [
+              [
+                60,
+                0
+              ],
+              [
+                120,
+                60
+              ],
+              [
+                0,
+                60
+              ]
+            ],
+            [
+              [
+                0,
+                60
+              ],
+              [
+                120,
+                60
+              ],
+              [
+                60,
+                120
+              ]
+            ]
           ]
         },
         "correct_answer_speak": "Amazing shape work!",
         "wrong_answer_speak": "Shade five eighths of the total area.",
-        "increase_xp_on_correct_answer": 16
+        "increase_xp_on_correct_answer": 16,
+        "wrong_answer_speak_too_little": "Shade five eighths of the total area.",
+        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
+        "task": "Tap pieces until 5/8 of the shape is colored.",
+        "continue_label": "Next"
       }
     }
   },
   {
-    "speak": ["Great job on shapes!", "Remember: equal parts make fractions fair."],
+    "speak": [
+      "Great job on shapes!",
+      "Remember: equal parts make fractions fair."
+    ],
     "widget": {
       "id": "SelectBoolean",
       "config": {

@@ -25,8 +25,14 @@
       "config": {
         "question": "In 3/4, what does the 3 represent?",
         "option": [
-          { "text": "Three pieces taken from the bar", "speak": "Correct! Three out of four pieces." },
-          { "text": "The bar is cut into three pieces", "speak": "That would be a denominator of 3. Here 3 is on top." }
+          {
+            "text": "Three pieces taken from the bar",
+            "speak": "Correct! Three out of four pieces."
+          },
+          {
+            "text": "The bar is cut into three pieces",
+            "speak": "That would be a denominator of 3. Here 3 is on top."
+          }
         ],
         "answer": 0,
         "increase_xp_on_correct_answer": 10
@@ -64,7 +70,8 @@
         "numerator_b": 1,
         "denominator_b": 4,
         "prompt": "How much is 1/2 + 1/4?",
-        "continue_label": "Solve it"
+        "continue_label": "Solve it",
+        "continue_speak": "Add one half and one fourth on the bars, then continue to type your answer."
       }
     }
   },
@@ -85,7 +92,8 @@
         "correct_answer_speak": "Correct! One half plus one fourth is three fourths.",
         "wrong_answer_speak": "Rewrite 1/2 as 2/4, then add numerators: 2 + 1 = 3 over 4.",
         "hint_speak": "Make both denominators 4. One half is two fourths, plus one fourth.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "show_answer_speak": "The answer is three fourths: 3/4."
       }
     }
   },
@@ -103,12 +111,16 @@
         "operation": "+",
         "numerator_b": 1,
         "denominator_b": 6,
-        "prompt": "What is 2/3 + 1/6?"
+        "prompt": "What is 2/3 + 1/6?",
+        "continue_label": "Continue",
+        "continue_speak": "Convert to sixths, add, then continue to enter your fraction."
       }
     }
   },
   {
-    "speak": ["Enter your fraction and press Check when ready."],
+    "speak": [
+      "Enter your fraction and press Check when ready."
+    ],
     "widget": {
       "id": "FractionChocolateAnswer",
       "config": {
@@ -119,7 +131,10 @@
         "denominator_b": 6,
         "correct_answer_speak": "That's right! Two thirds is four sixths, plus one sixth is five sixths.",
         "wrong_answer_speak": "Convert 2/3 to 4/6, then add 1/6 on top.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "heading": "Your answer",
+        "hint_speak": "Rewrite two thirds as four sixths, then add one sixth.",
+        "show_answer_speak": "The answer is five sixths: 5/6."
       }
     }
   },
@@ -140,7 +155,9 @@
     }
   },
   {
-    "speak": ["Try this subtraction on the bars."],
+    "speak": [
+      "Try this subtraction on the bars."
+    ],
     "widget": {
       "id": "FractionChocolateQuestion",
       "config": {
@@ -150,12 +167,16 @@
         "operation": "−",
         "numerator_b": 1,
         "denominator_b": 4,
-        "prompt": "What is 3/4 − 1/4?"
+        "prompt": "What is 3/4 − 1/4?",
+        "continue_label": "Continue",
+        "continue_speak": "Subtract on the bars, then continue to enter your answer."
       }
     }
   },
   {
-    "speak": ["Enter the result as a fraction."],
+    "speak": [
+      "Enter the result as a fraction."
+    ],
     "widget": {
       "id": "FractionChocolateAnswer",
       "config": {
@@ -166,7 +187,10 @@
         "denominator_b": 4,
         "correct_answer_speak": "Correct! Three fourths minus one fourth is two fourths, or one half.",
         "wrong_answer_speak": "Subtract tops: 3 minus 1, keep the denominator 4.",
-        "increase_xp_on_correct_answer": 12
+        "increase_xp_on_correct_answer": 12,
+        "heading": "Your answer",
+        "hint_speak": "Same denominator: subtract numerators 3 − 1, keep 4.",
+        "show_answer_speak": "The answer is two fourths, or one half: 1/2."
       }
     }
   },
@@ -184,12 +208,16 @@
         "operation": "×",
         "numerator_b": 1,
         "denominator_b": 2,
-        "prompt": "What is 2/3 × 1/2?"
+        "prompt": "What is 2/3 × 1/2?",
+        "continue_label": "Continue",
+        "continue_speak": "Multiply the fractions on the bars, then continue to enter your answer."
       }
     }
   },
   {
-    "speak": ["Multiply numerators, multiply denominators, then simplify if you can."],
+    "speak": [
+      "Multiply numerators, multiply denominators, then simplify if you can."
+    ],
     "widget": {
       "id": "FractionChocolateAnswer",
       "config": {
@@ -200,7 +228,10 @@
         "denominator_b": 2,
         "correct_answer_speak": "Great! Two thirds times one half equals one third.",
         "wrong_answer_speak": "Top: 2×1. Bottom: 3×2. Simplify the result.",
-        "increase_xp_on_correct_answer": 14
+        "increase_xp_on_correct_answer": 14,
+        "heading": "Your answer",
+        "hint_speak": "Multiply tops and bottoms, then simplify.",
+        "show_answer_speak": "The answer is one third: 1/3."
       }
     }
   },
@@ -218,12 +249,16 @@
         "operation": "÷",
         "numerator_b": 1,
         "denominator_b": 4,
-        "prompt": "What is 1/2 ÷ 1/4?"
+        "prompt": "What is 1/2 ÷ 1/4?",
+        "continue_label": "Continue",
+        "continue_speak": "Flip and multiply to divide, then continue to enter your answer."
       }
     }
   },
   {
-    "speak": ["Flip 1/4 to 4/1 and multiply."],
+    "speak": [
+      "Flip 1/4 to 4/1 and multiply."
+    ],
     "widget": {
       "id": "FractionChocolateAnswer",
       "config": {
@@ -234,7 +269,10 @@
         "denominator_b": 4,
         "correct_answer_speak": "Awesome! One half divided by one fourth equals 2.",
         "wrong_answer_speak": "Multiply 1/2 by 4/1.",
-        "increase_xp_on_correct_answer": 15
+        "increase_xp_on_correct_answer": 15,
+        "heading": "Your answer",
+        "hint_speak": "Flip the second fraction to four over one, then multiply.",
+        "show_answer_speak": "The answer is 2."
       }
     }
   },
@@ -248,8 +286,14 @@
       "config": {
         "question": "What do we call the bottom number of a fraction?",
         "option": [
-          { "text": "Denominator", "speak": "Correct! It counts equal parts in the whole." },
-          { "text": "Numerator", "speak": "The numerator is on top. The bottom is the denominator." }
+          {
+            "text": "Denominator",
+            "speak": "Correct! It counts equal parts in the whole."
+          },
+          {
+            "text": "Numerator",
+            "speak": "The numerator is on top. The bottom is the denominator."
+          }
         ],
         "answer": 0,
         "increase_xp_on_correct_answer": 10
