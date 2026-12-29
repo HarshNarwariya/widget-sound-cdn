@@ -74,14 +74,14 @@
         "numerator_b": 1,
         "denominator_b": 4,
         "prompt": "How much is 1/2 + 1/4?",
-        "continue_label": "Solve it",
-        "continue_speak": "Add one half and one fourth on the bars, then continue to type your answer."
+        "continue_label": "Solve it"
       }
     }
   },
   {
     "type": "widget_question",
     "speak": [
+      "Add one half and one fourth on the bars, then continue to type your answer.",
       "Type your answer as a fraction.",
       "Use Hint or Show answer if you need support."
     ],
@@ -118,14 +118,14 @@
         "numerator_b": 1,
         "denominator_b": 6,
         "prompt": "What is 2/3 + 1/6?",
-        "continue_label": "Continue",
-        "continue_speak": "Convert to sixths, add, then continue to enter your fraction."
+        "continue_label": "Continue"
       }
     }
   },
   {
     "type": "widget_question",
     "speak": [
+      "Convert to sixths, add, then continue to enter your fraction.",
       "Enter your fraction and press Check when ready."
     ],
     "widget": {
@@ -177,14 +177,14 @@
         "numerator_b": 1,
         "denominator_b": 4,
         "prompt": "What is 3/4 − 1/4?",
-        "continue_label": "Continue",
-        "continue_speak": "Subtract on the bars, then continue to enter your answer."
+        "continue_label": "Continue"
       }
     }
   },
   {
     "type": "widget_question",
     "speak": [
+      "Subtract on the bars, then continue to enter your answer.",
       "Enter the result as a fraction."
     ],
     "widget": {
@@ -220,14 +220,14 @@
         "numerator_b": 1,
         "denominator_b": 2,
         "prompt": "What is 2/3 × 1/2?",
-        "continue_label": "Continue",
-        "continue_speak": "Multiply the fractions on the bars, then continue to enter your answer."
+        "continue_label": "Continue"
       }
     }
   },
   {
     "type": "widget_question",
     "speak": [
+      "Multiply the fractions on the bars, then continue to enter your answer.",
       "Multiply numerators, multiply denominators, then simplify if you can."
     ],
     "widget": {
@@ -263,14 +263,14 @@
         "numerator_b": 1,
         "denominator_b": 4,
         "prompt": "What is 1/2 ÷ 1/4?",
-        "continue_label": "Continue",
-        "continue_speak": "Flip and multiply to divide, then continue to enter your answer."
+        "continue_label": "Continue"
       }
     }
   },
   {
     "type": "widget_question",
     "speak": [
+      "Flip and multiply to divide, then continue to enter your answer.",
       "Flip 1/4 to 4/1 and multiply."
     ],
     "widget": {
