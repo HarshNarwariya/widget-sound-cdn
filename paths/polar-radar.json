@@ -1,5 +1,6 @@
 [
   {
+    "type": "widget_question",
     "speak": [
       "Welcome! You've probably used x and y on a graph.",
       "Polar coordinates are another way to locate a point: how far from the origin, and at what angle."
@@ -16,6 +17,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "We call the distance r and the angle theta.",
       "The angle is measured counterclockwise from 0 degrees on the right."
@@ -40,6 +42,7 @@
     }
   },
   {
+    "type": "widget_readonly",
     "speak": [
       "Here are three example points on the polar plane.",
       "Watch how each one is a different distance and angle from the center."
@@ -81,6 +84,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Next you'll plot a point yourself.",
       "To plot (3, 150°), find the angle first, then walk out 3 units along that direction.",
@@ -116,6 +120,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Rotating a point around the origin changes theta but not r.",
       "Same distance, new direction."
@@ -132,6 +137,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Try it: rotate this point 60° counterclockwise."
     ],
@@ -165,6 +171,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Moving only along the ray changes r while theta stays fixed.",
       "Think: farther out or closer in on the same bearing."
@@ -197,6 +204,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "You can type polar coordinates too.",
       "Enter r and θ when you know the numbers exactly."
@@ -228,6 +236,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Sliders and dragging are two ways to set the same pair (r, θ).",
       "Practice combining both until the point matches the target."
@@ -262,6 +271,7 @@
     }
   },
   {
+    "type": "widget_readonly",
     "speak": [
       "Two points in the plane have a straight-line distance between them.",
       "In polar, each point has its own r and θ; distance is not just subtracting r values."
@@ -297,6 +307,7 @@
   },
   {
     "last_step": true,
+    "type": "widget_question",
     "speak": [
       "Last question to wrap up polar coordinates.",
       "You've practiced distance, angle, rotation, and measurement.",

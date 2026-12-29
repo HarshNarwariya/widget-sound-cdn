@@ -1,5 +1,6 @@
 [
   {
+    "type": "widget_question",
     "speak": [
       "Welcome to the Fraction Chocolate Lab!",
       "Each bar is one whole. Split it into equal pieces: the bottom number counts the pieces."
@@ -16,6 +17,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "The top number is the numerator.",
       "It tells how many of those pieces you have."
@@ -40,6 +42,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Before adding, pieces must be the same size.",
       "That often means making the denominators match."
@@ -56,6 +59,7 @@
     }
   },
   {
+    "type": "widget_readonly",
     "speak": [
       "Look at the bars for 1/2 and 1/4.",
       "How much chocolate is shaded altogether?"
@@ -76,6 +80,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Type your answer as a fraction.",
       "Use Hint or Show answer if you need support."
@@ -98,6 +103,7 @@
     }
   },
   {
+    "type": "widget_readonly",
     "speak": [
       "Another addition with different denominators.",
       "Convert to sixths so the pieces match."
@@ -118,6 +124,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Enter your fraction and press Check when ready."
     ],
@@ -139,6 +146,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Subtraction is like addition: same denominator, subtract tops.",
       "Picture removing shaded pieces from the first bar."
@@ -155,6 +163,7 @@
     }
   },
   {
+    "type": "widget_readonly",
     "speak": [
       "Try this subtraction on the bars."
     ],
@@ -174,6 +183,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Enter the result as a fraction."
     ],
@@ -195,6 +205,7 @@
     }
   },
   {
+    "type": "widget_readonly",
     "speak": [
       "Multiplication: multiply tops together and bottoms together.",
       "You're taking a fraction of a fraction."
@@ -215,6 +226,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Multiply numerators, multiply denominators, then simplify if you can."
     ],
@@ -236,6 +248,7 @@
     }
   },
   {
+    "type": "widget_readonly",
     "speak": [
       "Division: flip the second fraction, then multiply.",
       "Dividing by one fourth is the same as multiplying by four."
@@ -256,6 +269,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Flip 1/4 to 4/1 and multiply."
     ],
@@ -278,6 +292,7 @@
   },
   {
     "last_step": true,
+    "type": "widget_question",
     "speak": [
       "You've used bars for all four operations.",
       "Keep picturing equal pieces—that's what fractions are about."

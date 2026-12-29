@@ -1,5 +1,6 @@
 [
   {
+    "type": "widget_question",
     "speak": [
       "Welcome! Today we're exploring coordinate graphs.",
       "A graph has a horizontal x-axis and a vertical y-axis. The point where they cross is called the origin."
@@ -24,6 +25,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Every point is written as (x, y).",
       "The x value tells you how far to go left or right. The y value tells you how far to go up or down."
@@ -40,6 +42,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Let's plot a point.",
       "Start at the origin, move along x first, then along y."
@@ -66,6 +69,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Numbers can be negative too.",
       "A negative x means move left, and a negative y means move down."
@@ -92,6 +96,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Moving right adds to the x value.",
       "Imagine a point with x equal to -2 that moves 6 steps to the right."
@@ -110,6 +115,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Points can be joined to make shapes.",
       "Plot each corner in the order given."
@@ -148,6 +154,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Now for straight lines.",
       "An equation like y = 2x + 1 is a rule. A point is on the line only if its x and y make the rule true."
@@ -164,6 +171,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Let's draw that line.",
       "Choose an x value, use the rule to find y, and plot the point. Do this twice."
@@ -186,6 +194,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "In y = mx + c, the number c is the y-intercept.",
       "It's where the line crosses the y-axis, which happens when x is zero."
@@ -210,6 +219,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "The slope, m, tells you how much y changes when x goes up by 1.",
       "On a line with slope 3, start where y is 4 and move 1 step right."
@@ -228,6 +238,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "You can also find the slope from a graph.",
       "Slope is rise over run: the change in y divided by the change in x."
@@ -259,6 +270,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "The sign of the slope shows the line's direction.",
       "Read a graph from left to right."
@@ -275,6 +287,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Time to put it together.",
       "This line has a y-intercept and a negative slope."
@@ -297,6 +310,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Almost there!",
       "Look for the place where the line meets the y-axis."
@@ -328,6 +342,7 @@
     }
   },
   {
+    "type": "widget_question",
     "speak": [
       "Bonus challenge! Not every graph is straight.",
       "y = x² − 4 makes a curve called a parabola. Square x first, then subtract 4."
@@ -352,6 +367,7 @@
   },
   {
     "last_step": true,
+    "type": "widget_question",
     "speak": [
       "You went from the origin to lines, slope, intercepts, and a parabola.",
       "On any graph: read (x, y), check if a point fits the rule, then plot."
