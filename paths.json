@@ -27,6 +27,6 @@
     "id": "chess-basics",
     "title": "Chess basics",
     "description": "View the board, then play simple pawn and knight moves.",
-    "thumbnail": "images/graph_image.png"
+    "thumbnail": "images/chess-path.png"
   }
 ]
