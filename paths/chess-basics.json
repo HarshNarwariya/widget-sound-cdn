@@ -1,0 +1,88 @@
+[
+  {
+    "type": "widget_question",
+    "speak": [
+      "Chess is a game of strategy on a board of 64 squares.",
+      "Each piece moves in its own way. Let's start with the board itself."
+    ],
+    "widget": {
+      "id": "SingleSelectText",
+      "config": {
+        "question": "How many squares are on a standard chessboard?",
+        "option": [
+          {
+            "text": "64",
+            "speak": "Correct! Eight rows by eight columns."
+          },
+          {
+            "text": "81",
+            "speak": "That would be nine by nine. A chessboard is eight by eight."
+          }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 8
+      }
+    }
+  },
+  {
+    "type": "widget_readonly",
+    "speak": [
+      "This is the starting position.",
+      "White moves first from the square grid below."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Starting position — white pieces on ranks 1 and 2.",
+        "fen": "start",
+        "orientation": "white",
+        "interactive": false,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Control the center with a pawn move.",
+      "Drag the e2 pawn to e4."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "White to move: play the king's pawn two squares.",
+        "fen": "start",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "e2",
+        "answer_to": "e4",
+        "correct_answer_speak": "Good! King's pawn to e4 claims the center.",
+        "wrong_answer_speak": "Try moving the pawn on e2 straight ahead to e4.",
+        "hint_speak": "From e2, move the pawn two squares to e4 in one move.",
+        "increase_xp_on_correct_answer": 12
+      }
+    }
+  },
+  {
+    "last_step": true,
+    "type": "widget_question",
+    "speak": [
+      "Knights jump in an L-shape over other pieces.",
+      "Find a legal square for the knight on g1."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "White to move: develop the king's knight to f3.",
+        "fen": "start",
+        "orientation": "white",
+        "answer_san": "Nf3",
+        "correct_answer_speak": "Nice! The knight is developed toward the center.",
+        "wrong_answer_speak": "From g1, the knight goes to f3 or h3. Try Nf3.",
+        "hint_speak": "Jump the king's knight from g1 to f3 — an L-shaped move.",
+        "increase_xp_on_correct_answer": 15,
+        "continue_label": "Continue"
+      }
+    }
+  }
+]
