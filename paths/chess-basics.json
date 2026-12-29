@@ -1,5 +1,20 @@
 [
   {
+    "type": "widget_readonly",
+    "speak": [
+      "Welcome to chess basics.",
+      "You'll learn the board, pieces, and a few first moves."
+    ],
+    "widget": {
+      "id": "ImageContinueV1",
+      "config": {
+        "image": "https://raw.githubusercontent.com/HarshNarwariya/widget-sound-cdn/refs/heads/master/images/chess-intro.png",
+        "alt": "Chess introduction",
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
     "type": "widget_question",
     "speak": [
       "Chess is a game of strategy on a board of 64 squares.",
