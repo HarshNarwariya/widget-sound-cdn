@@ -14585,7 +14585,7 @@ function rs({ config: e, onEvent: t, hasNextStep: n = !1, registerDispatch: r, r
 					disabled: O,
 					"aria-busy": O,
 					onClick: fe,
-					children: O ? "Help…" : "Get help"
+					children: "Get help"
 				}) : null,
 				ye ? /* @__PURE__ */ P.jsx("button", {
 					type: "button",
