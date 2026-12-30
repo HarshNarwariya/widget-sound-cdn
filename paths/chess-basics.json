@@ -79,11 +79,10 @@
     }
   },
   {
-    "last_step": true,
     "type": "widget_question",
     "speak": [
       "Knights jump in an L-shape over other pieces.",
-      "Find a legal square for the knight on g1."
+      "From the starting position, develop white's king's knight."
     ],
     "widget": {
       "id": "SimpleChessWidgetV1",
@@ -91,11 +90,37 @@
         "prompt": "White to move: develop the king's knight to f3.",
         "fen": "start",
         "orientation": "white",
+        "interactive": true,
         "answer_san": "Nf3",
         "correct_answer_speak": "Nice! The knight is developed toward the center.",
         "wrong_answer_speak": "From g1, the knight goes to f3 or h3. Try Nf3.",
         "hint_speak": "Jump the king's knight from g1 to f3 — an L-shaped move.",
-        "increase_xp_on_correct_answer": 15,
+        "increase_xp_on_correct_answer": 15
+      }
+    }
+  },
+  {
+    "last_step": true,
+    "type": "widget_question",
+    "speak": [
+      "Here is a real attack from a classic opening.",
+      "Black's knight on f6 left the f7 pawn undefended.",
+      "The white queen and bishop both target that square.",
+      "Find checkmate for white."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "White to move: checkmate the black king.",
+        "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "h5",
+        "answer_to": "f7",
+        "correct_answer_speak": "Checkmate! The queen takes on f7 and the bishop guards it.",
+        "wrong_answer_speak": "Not that square. Aim the queen at f7 where the bishop supports the attack.",
+        "hint_speak": "Move the queen from h5 to f7. The bishop on c4 protects the queen.",
+        "increase_xp_on_correct_answer": 20,
         "continue_label": "Continue"
       }
     }
