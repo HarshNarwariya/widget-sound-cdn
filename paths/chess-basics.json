@@ -3,7 +3,7 @@
     "type": "widget_readonly",
     "speak": [
       "Welcome to chess basics.",
-      "You'll learn the board, pieces, and a few first moves."
+      "By the end, you'll deliver your own checkmate."
     ],
     "widget": {
       "id": "ImageContinueV1",
@@ -17,21 +17,44 @@
   {
     "type": "widget_question",
     "speak": [
-      "Chess is a game of strategy on a board of 64 squares.",
-      "Each piece moves in its own way. Let's start with the board itself."
+      "Before we start, take a guess."
     ],
     "widget": {
       "id": "SingleSelectText",
       "config": {
-        "question": "How many squares are on a standard chessboard?",
+        "question": "What wins a game of chess?",
+        "option": [
+          {
+            "text": "Checkmating the king",
+            "speak": "Yes! Trap the king so it cannot escape."
+          },
+          {
+            "text": "Capturing every piece",
+            "speak": "Good guess, but you can win with enemy pieces still on the board. The goal is checkmate."
+          }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 5
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "The board is eight rows by eight columns."
+    ],
+    "widget": {
+      "id": "SingleSelectText",
+      "config": {
+        "question": "How many squares are on a chessboard?",
         "option": [
           {
             "text": "64",
-            "speak": "Correct! Eight rows by eight columns."
+            "speak": "Correct! Eight times eight."
           },
           {
             "text": "81",
-            "speak": "That would be nine by nine. A chessboard is eight by eight."
+            "speak": "That would be nine by nine."
           }
         ],
         "answer": 0,
@@ -42,13 +65,14 @@
   {
     "type": "widget_readonly",
     "speak": [
-      "This is the starting position.",
-      "White moves first from the square grid below."
+      "Columns are called files, a to h.",
+      "Rows are called ranks, 1 to 8.",
+      "A square is its file and then its rank, like e4."
     ],
     "widget": {
       "id": "SimpleChessWidgetV1",
       "config": {
-        "prompt": "Starting position — white pieces on ranks 1 and 2.",
+        "prompt": "Find e1 and d8: the white king and black queen.",
         "fen": "start",
         "orientation": "white",
         "interactive": false,
@@ -59,49 +83,1107 @@
   {
     "type": "widget_question",
     "speak": [
-      "Control the center with a pawn move.",
-      "Drag the e2 pawn to e4."
+      "Now recall what you just saw."
+    ],
+    "widget": {
+      "id": "SingleSelectText",
+      "config": {
+        "question": "Where does the white king start?",
+        "option": [
+          {
+            "text": "e1",
+            "speak": "Right. File e, rank 1."
+          },
+          {
+            "text": "d1",
+            "speak": "d1 is the white queen. She starts on her own color."
+          }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 8
+      }
+    }
+  },
+  {
+    "type": "widget_readonly",
+    "speak": [
+      "Watch the rook first.",
+      "It moves in straight lines, as far as the path is clear."
     ],
     "widget": {
       "id": "SimpleChessWidgetV1",
       "config": {
-        "prompt": "White to move: play the king's pawn two squares.",
-        "fen": "start",
+        "prompt": "The rook can travel up the a-file or along rank 1.",
+        "fen": "4k3/n7/8/8/8/8/8/R3K3 w - - 0 1",
         "orientation": "white",
-        "interactive": true,
-        "answer_from": "e2",
-        "answer_to": "e4",
-        "correct_answer_speak": "Good! King's pawn to e4 claims the center.",
-        "wrong_answer_speak": "Try moving the pawn on e2 straight ahead to e4.",
-        "hint_speak": "From e2, move the pawn two squares to e4 in one move.",
-        "increase_xp_on_correct_answer": 12
+        "interactive": false,
+        "continue_label": "Continue"
       }
     }
   },
   {
     "type": "widget_question",
     "speak": [
-      "Knights jump in an L-shape over other pieces.",
-      "From the starting position, develop white's king's knight."
+      "Your turn with the rook."
     ],
     "widget": {
       "id": "SimpleChessWidgetV1",
       "config": {
-        "prompt": "White to move: develop the king's knight to f3.",
+        "prompt": "Capture the black knight.",
+        "fen": "4k3/n7/8/8/8/8/8/R3K3 w - - 0 1",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "a1",
+        "answer_to": "a7",
+        "correct_answer_speak": "Great! Straight up the file.",
+        "wrong_answer_speak": "A rook never moves diagonally. Look straight up.",
+        "hint_speak": "Follow the a-file from a1.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "4k3/n7/8/8/8/8/8/R3K3 w - - 0 1"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "a1",
+                    "a7"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Your rook is on a1. The black knight is on a7."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "a1",
+                  "to": "h1",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "A rook moves along ranks and files. Which of those lines reaches the knight?"
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "a1",
+                  "to": "a7",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Go straight up the a-file and capture on a7."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 10,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "The bishop moves only diagonally."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Capture the black rook with your bishop.",
+        "fen": "4k3/8/7r/8/8/8/8/2B1K3 w - - 0 1",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "c1",
+        "answer_to": "h6",
+        "correct_answer_speak": "Excellent! One long diagonal.",
+        "wrong_answer_speak": "Bishops stay on one color. Trace the diagonal.",
+        "hint_speak": "Go up and to the right from c1.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "4k3/8/7r/8/8/8/8/2B1K3 w - - 0 1"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "c1",
+                    "h6"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Find your bishop on c1 and the black rook on h6."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "c1",
+                  "to": "a3",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This is one diagonal. Now check the other diagonal from c1."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "c1",
+                  "to": "h6",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Slide from c1 to h6 and capture the rook."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 10,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "The queen combines the rook and the bishop."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Win the undefended black rook.",
+        "fen": "4k3/r7/8/8/3Q4/8/8/4K3 w - - 0 1",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "d4",
+        "answer_to": "a7",
+        "correct_answer_speak": "Yes! You used the queen like a bishop.",
+        "wrong_answer_speak": "Check the queen's diagonals, not only its straight lines.",
+        "hint_speak": "Look up and to the left.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "4k3/r7/8/8/3Q4/8/8/4K3 w - - 0 1"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "d4",
+                    "a7"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Your queen is on d4. The black rook is on a7."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "d4",
+                  "to": "d8",
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "arrow",
+                  "from": "d4",
+                  "to": "h4",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "These straight lines miss the rook. Try a diagonal."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "d4",
+                  "to": "a7",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Move the queen diagonally from d4 to a7."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 10,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Quick mix. Think before you tap."
+    ],
+    "widget": {
+      "id": "SingleSelectText",
+      "config": {
+        "question": "Which piece can jump over other pieces?",
+        "option": [
+          {
+            "text": "Knight",
+            "speak": "Correct. It moves in an L shape and jumps."
+          },
+          {
+            "text": "Bishop",
+            "speak": "A bishop needs a clear diagonal."
+          }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 8
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Knights move in an L shape."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Develop the king's knight to f3.",
         "fen": "start",
         "orientation": "white",
         "interactive": true,
-        "answer_san": "Nf3",
-        "correct_answer_speak": "Nice! The knight is developed toward the center.",
-        "wrong_answer_speak": "From g1, the knight goes to f3 or h3. Try Nf3.",
-        "hint_speak": "Jump the king's knight from g1 to f3 — an L-shaped move.",
+        "answer_from": "g1",
+        "answer_to": "f3",
+        "correct_answer_speak": "Nice! It now eyes the center.",
+        "wrong_answer_speak": "Move two squares one way, then one square sideways.",
+        "hint_speak": "Jump from g1 to f3.",
         "get_help": {
-          "type": "speak",
-          "lines": [
-            "Jump the king's knight from g1 to f3 — an L-shaped move."
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "g1"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Find your knight next to the king's bishop."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "g1",
+                  "to": "h3",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "h3 is a legal jump, but the edge gives the knight less reach."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "g1",
+                  "to": "f3",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Jump from g1 to f3, toward the center."
+              ]
+            }
           ]
         },
-        "increase_xp_on_correct_answer": 15
+        "increase_xp_on_correct_answer": 12,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Pawns move forward but capture diagonally."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Capture the knight with your pawn.",
+        "fen": "4k3/8/8/3n4/4P3/8/8/4K3 w - - 0 1",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "e4",
+        "answer_to": "d5",
+        "correct_answer_speak": "Well done! Pawns capture one square diagonally.",
+        "wrong_answer_speak": "A pawn cannot capture straight ahead.",
+        "hint_speak": "Look one square diagonally forward.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "4k3/8/8/3n4/4P3/8/8/4K3 w - - 0 1"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "e4",
+                    "d5"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Your pawn is on e4. The knight stands on d5."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "e4",
+                  "to": "e5",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "A pawn moves straight ahead, but it cannot capture that way."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "e4",
+                  "to": "d5",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Capture diagonally, from e4 to d5."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 12,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_readonly",
+    "speak": [
+      "When a king is attacked, it is in check.",
+      "You must move the king, block, or capture the attacker."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "The white king is in check from the rook.",
+        "fen": "4k3/8/8/8/8/8/3P1P2/r3K3 w - - 0 1",
+        "orientation": "white",
+        "interactive": false,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Get your king to safety."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Escape the check.",
+        "fen": "4k3/8/8/8/8/8/3P1P2/r3K3 w - - 0 1",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "e1",
+        "answer_to": "e2",
+        "correct_answer_speak": "Safe! The rook cannot reach e2.",
+        "wrong_answer_speak": "The king must not stay on an attacked square.",
+        "hint_speak": "The rook controls the whole first rank. Step off it.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "4k3/8/8/8/8/8/3P1P2/r3K3 w - - 0 1"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "d1",
+                    "e1",
+                    "f1"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The rook attacks every square you see highlighted."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "a1",
+                  "to": "f1",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "e1",
+                  "to": "e2",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Move your king up to e2."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 15,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Now build an opening.",
+      "First, claim the center."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Move the king's pawn two squares.",
+        "fen": "start",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "e2",
+        "answer_to": "e4",
+        "correct_answer_speak": "Good! You control d5 and f5.",
+        "wrong_answer_speak": "Use the pawn in front of your king.",
+        "hint_speak": "Move e2 to e4.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "d4",
+                    "e4",
+                    "d5",
+                    "e5"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "These four squares are the center of the board."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "e2",
+                  "to": "e3",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Your king's pawn can move one square, or two on its first move."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "e2",
+                  "to": "e4",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Move it two squares, from e2 to e4."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 12,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Black copied you with e5.",
+      "Bring out a piece and attack that pawn."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Develop a knight that attacks e5.",
+        "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "g1",
+        "answer_to": "f3",
+        "correct_answer_speak": "Perfect. You developed and attacked at once.",
+        "wrong_answer_speak": "Which knight move hits e5?",
+        "hint_speak": "Try the knight on g1.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "e5"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Black's pawn on e5 is your target."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "b1",
+                  "to": "c3",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The knight on c3 would not attack e5. Look at your other knight."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "g1",
+                  "to": "f3",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Jump from g1 to f3. Now you attack e5."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 12,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Black defended with a knight."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Develop your bishop to aim at f7.",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "f1",
+        "answer_to": "c4",
+        "correct_answer_speak": "Strong! f7 is Black's weak spot.",
+        "wrong_answer_speak": "Find the diagonal that points at f7.",
+        "hint_speak": "Place the bishop on c4.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "f7"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This pawn on f7 is your target."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "e8",
+                  "to": "f7",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Only the black king protects it. Find a diagonal from your bishop to f7."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "f1",
+                  "to": "c4",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Move the bishop from f1 to c4."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 12,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Time to protect your king.",
+      "Castling moves the king two squares toward a rook."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Castle on the king's side.",
+        "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "e1",
+        "answer_to": "g1",
+        "correct_answer_speak": "Your king is safe and your rook is active.",
+        "wrong_answer_speak": "Move the king two squares to the right.",
+        "hint_speak": "Move e1 to g1.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "f1",
+                    "g1"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The squares between your king and rook are empty."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "h1",
+                  "to": "f1",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "When you castle, the rook jumps over the king and lands on f1."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "e1",
+                  "to": "g1",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Move your king two squares, from e1 to g1."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 15,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_readonly",
+    "speak": [
+      "Good players ask one question every turn.",
+      "What is my opponent threatening?"
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "You are now Black. White's queen and bishop both aim at f7.",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+        "orientation": "white",
+        "interactive": false,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Stop the threat before it lands."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Black to move: use the g-pawn to block the queen and chase her.",
+        "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3",
+        "orientation": "black",
+        "interactive": true,
+        "answer_from": "g7",
+        "answer_to": "g6",
+        "correct_answer_speak": "Great defense! The queen must move.",
+        "wrong_answer_speak": "Find the pawn move that cuts the queen's path to f7.",
+        "hint_speak": "Push the g-pawn one square.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "r1bqkbnr/pppp1ppp/2n5/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR b KQkq - 3 3"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "f7"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Two white pieces attack f7, and only your king defends it."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "h5",
+                  "to": "f7",
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "arrow",
+                  "from": "c4",
+                  "to": "f7",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "g7",
+                  "to": "g6",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Push the pawn from g7 to g6."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 18,
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Explain the idea, not only the move."
+    ],
+    "widget": {
+      "id": "SingleSelectText",
+      "config": {
+        "question": "Why is f7 weak at the start?",
+        "option": [
+          {
+            "text": "Only the king defends it",
+            "speak": "Exactly. That makes it a target."
+          },
+          {
+            "text": "Pawns there cannot move",
+            "speak": "The pawn can move. The problem is its single defender."
+          }
+        ],
+        "answer": 0,
+        "increase_xp_on_correct_answer": 10
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Here is a new pattern.",
+      "The black king is stuck behind its own pawns."
+    ],
+    "widget": {
+      "id": "SimpleChessWidgetV1",
+      "config": {
+        "prompt": "Checkmate in one move.",
+        "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+        "orientation": "white",
+        "interactive": true,
+        "answer_from": "a1",
+        "answer_to": "a8",
+        "correct_answer_speak": "Checkmate! This is a back rank mate.",
+        "wrong_answer_speak": "Attack the king along its own rank.",
+        "hint_speak": "Send the rook all the way up.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "position",
+                  "fen": "6k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1"
+                },
+                {
+                  "type": "highlight",
+                  "squares": [
+                    "f7",
+                    "g7",
+                    "h7"
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Black's own pawns block the king's escape forward."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "g8",
+                  "to": "h8",
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "arrow",
+                  "from": "g8",
+                  "to": "f8",
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The king can only step sideways. Attack along the eighth rank."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from": "a1",
+                  "to": "a8",
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Move the rook from a1 to a8. That is checkmate."
+              ]
+            }
+          ]
+        },
+        "increase_xp_on_correct_answer": 18,
+        "continue_label": "Continue"
       }
     }
   },
@@ -109,10 +1191,9 @@
     "last_step": true,
     "type": "widget_question",
     "speak": [
-      "Here is a real attack from a classic opening.",
-      "Black's knight on f6 left the f7 pawn undefended.",
-      "The white queen and bishop both target that square.",
-      "Find checkmate for white."
+      "Final challenge.",
+      "Use what you learned about f7.",
+      "No walkthrough unless you ask."
     ],
     "widget": {
       "id": "SimpleChessWidgetV1",
@@ -123,33 +1204,43 @@
         "interactive": true,
         "answer_from": "h5",
         "answer_to": "f7",
-        "correct_answer_speak": "Checkmate! The queen takes on f7 and the bishop guards it.",
-        "wrong_answer_speak": "Not that square. Aim the queen at f7 where the bishop supports the attack.",
+        "correct_answer_speak": "Checkmate! The bishop guards your queen. You finished the journey.",
+        "wrong_answer_speak": "Which square is defended only by the king?",
+        "hint_speak": "Two of your pieces point at the same pawn.",
         "get_help": {
           "type": "widget_interaction",
           "steps": [
             {
               "events": [
-                { "type": "clear" },
+                {
+                  "type": "clear"
+                },
                 {
                   "type": "position",
                   "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4"
                 },
                 {
                   "type": "highlight",
-                  "squares": ["f7"],
+                  "squares": [
+                    "f7"
+                  ],
                   "color": "#d9482b"
                 }
               ]
             },
             {
               "speak": [
-                "See the pawn on f7 — it is attacked and only the black king can defend it."
+                "Only the black king defends the pawn on f7."
               ]
             },
             {
               "events": [
-                { "type": "arrow", "from": "h5", "to": "f7" },
+                {
+                  "type": "arrow",
+                  "from": "h5",
+                  "to": "f7",
+                  "color": "#e08a00"
+                },
                 {
                   "type": "arrow",
                   "from": "c4",
@@ -160,12 +1251,12 @@
             },
             {
               "speak": [
-                "Now play the queen from h5 to f7. The bishop on c4 protects your queen, and that is checkmate."
+                "Take on f7 with the queen. The bishop protects her."
               ]
             }
           ]
         },
-        "increase_xp_on_correct_answer": 20,
+        "increase_xp_on_correct_answer": 25,
         "continue_label": "Continue"
       }
     }
