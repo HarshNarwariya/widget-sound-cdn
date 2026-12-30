@@ -95,6 +95,12 @@
         "correct_answer_speak": "Nice! The knight is developed toward the center.",
         "wrong_answer_speak": "From g1, the knight goes to f3 or h3. Try Nf3.",
         "hint_speak": "Jump the king's knight from g1 to f3 — an L-shaped move.",
+        "get_help": {
+          "type": "speak",
+          "lines": [
+            "Jump the king's knight from g1 to f3 — an L-shaped move."
+          ]
+        },
         "increase_xp_on_correct_answer": 15
       }
     }
@@ -119,7 +125,37 @@
         "answer_to": "f7",
         "correct_answer_speak": "Checkmate! The queen takes on f7 and the bishop guards it.",
         "wrong_answer_speak": "Not that square. Aim the queen at f7 where the bishop supports the attack.",
-        "hint_speak": "Move the queen from h5 to f7. The bishop on c4 protects the queen.",
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "speak": [
+                "The weak square is f7 — only a pawn defends the black king there."
+              ],
+              "events": [
+                {
+                  "type": "highlight",
+                  "squares": ["f7"],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Play the queen from h5 to f7. The bishop on c4 protects the queen, so it is checkmate."
+              ],
+              "events": [
+                { "type": "arrow", "from": "h5", "to": "f7" },
+                {
+                  "type": "arrow",
+                  "from": "c4",
+                  "to": "f7",
+                  "color": "#e08a00"
+                }
+              ]
+            }
+          ]
+        },
         "increase_xp_on_correct_answer": 20,
         "continue_label": "Continue"
       }
