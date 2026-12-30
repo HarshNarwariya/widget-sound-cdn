@@ -38345,17 +38345,21 @@ var near = (e, t) => Math.abs(e - t) < 1e-9, sameSet = (e, t) => e.length === t.
 function isValidQuestion(e) {
 	return !e || typeof e != "object" || !TYPES[e.type] || typeof e.text != "string" ? !1 : e.type === "point" || e.type === "shape" ? Array.isArray(e.answer) : e.type === "line" ? Number.isFinite(e.m) && Number.isFinite(e.c) : e.type === "parabola" ? Number.isFinite(e.a) && Number.isFinite(e.b) && Number.isFinite(e.c) : e.type === "value" && Number.isFinite(e.answer);
 }
+// ../variables.json
+var sound_cdn_url = "https://widget-sound-cdn.onrender.com/sounds/", variables_default = { sound_cdn_url };
+// ../soundCdn.js
+function getSoundsBase() {
+	let e = String(variables_default.sound_cdn_url ?? "").trim();
+	if (!e) throw Error("variables.json: sound_cdn_url is required");
+	return e.replace(/\/$/, "");
+}
+function soundUrl(e) {
+	return `${getSoundsBase()}/${e}`;
+}
 // src/playSelectionClick.js
 var SELECTION_CLICK = "click_004.ogg", audioByUrl = /* @__PURE__ */ new Map();
-function getSoundsBase() {
-	let e = document.querySelector("script[src*=\"/widgets/\"]");
-	if (e?.src) try {
-		return `${new URL(e.src, window.location.href).origin}/sounds`;
-	} catch {}
-	return "http://127.0.0.1:5050/sounds";
-}
 function playSelectionClick() {
-	let e = `${getSoundsBase()}/${SELECTION_CLICK}`, t = audioByUrl.get(e);
+	let e = soundUrl(SELECTION_CLICK), t = audioByUrl.get(e);
 	t || (t = new Audio(e), audioByUrl.set(e, t)), t.currentTime = 0, t.play().catch(() => {});
 }
 // src/widget.jsx
