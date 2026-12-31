@@ -8,7 +8,7 @@
     "widget": {
       "id": "ImageContinueV1",
       "config": {
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ganzer_Kuchen.png?width=640",
+        "image": "https://raw.githubusercontent.com/HarshNarwariya/widget-sound-cdn/refs/heads/master/images/cake.webp",
         "alt": "One whole cake",
         "continue_label": "Continue"
       }
@@ -23,7 +23,7 @@
     "widget": {
       "id": "ImageContinueV1",
       "config": {
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cake_quarters.svg?width=640",
+        "image": "https://raw.githubusercontent.com/HarshNarwariya/widget-sound-cdn/refs/heads/master/images/cake_four_pieces.webp",
         "alt": "A cake cut into four equal quarters",
         "continue_label": "Continue"
       }
@@ -38,7 +38,7 @@
     "widget": {
       "id": "ImageContinueV1",
       "config": {
-        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/3_Viertel_Kuchen.png?width=640",
+        "image": "https://raw.githubusercontent.com/HarshNarwariya/widget-sound-cdn/refs/heads/master/images/cake_one_third.webp",
         "alt": "Three quarters of a cake",
         "continue_label": "Continue"
       }
