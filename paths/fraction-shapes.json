@@ -1,56 +1,59 @@
 [
   {
-    "type": "widget_question",
+    "type": "widget_readonly",
     "speak": [
-      "Welcome to fractions with shapes!",
-      "A fraction counts how much of a whole shape you shade—as long as the parts are equal."
+      "Welcome to fractions.",
+      "A fraction tells us about parts of one whole."
     ],
     "widget": {
-      "id": "SelectBoolean",
+      "id": "ImageContinueV1",
       "config": {
-        "question": "Does 3/4 mean three equal parts out of four that make the whole shape?",
-        "answer": true,
-        "correct_answer_speak": "Exactly. Equal parts are what make the fraction meaningful.",
-        "wrong_answer_speak": "Yes—it means three of four equal pieces of the whole.",
-        "increase_xp_on_correct_answer": 8
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ganzer_Kuchen.png?width=640",
+        "alt": "One whole cake",
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_readonly",
+    "speak": [
+      "The parts must be equal.",
+      "Equal means they cover the same amount of space."
+    ],
+    "widget": {
+      "id": "ImageContinueV1",
+      "config": {
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Cake_quarters.svg?width=640",
+        "alt": "A cake cut into four equal quarters",
+        "continue_label": "Continue"
+      }
+    }
+  },
+  {
+    "type": "widget_readonly",
+    "speak": [
+      "The bottom number counts all the equal parts.",
+      "The top number counts the parts we shade."
+    ],
+    "widget": {
+      "id": "ImageContinueV1",
+      "config": {
+        "image": "https://commons.wikimedia.org/wiki/Special:FilePath/3_Viertel_Kuchen.png?width=640",
+        "alt": "Three quarters of a cake",
+        "continue_label": "Continue"
       }
     }
   },
   {
     "type": "widget_question",
     "speak": [
-      "The numerator is how many parts you color.",
-      "The denominator is how many equal parts the whole is split into."
-    ],
-    "widget": {
-      "id": "SingleSelectText",
-      "config": {
-        "question": "If you color 1 part out of 2 equal parts, what fraction is shaded?",
-        "option": [
-          {
-            "text": "1/2",
-            "speak": "Correct! One half of the shape."
-          },
-          {
-            "text": "2/1",
-            "speak": "Flip it: one piece out of two is 1/2."
-          }
-        ],
-        "answer": 0,
-        "increase_xp_on_correct_answer": 10
-      }
-    }
-  },
-  {
-    "type": "widget_question",
-    "speak": [
-      "Let's find one half.",
-      "Color pieces until exactly half the area is shaded."
+      "Here is a square cut into two parts.",
+      "Shade half of it."
     ],
     "widget": {
       "id": "SimpleShapeFractionV1",
       "config": {
-        "title": "Finding half",
+        "title": "Two halves",
         "target_numerator": 1,
         "target_denominator": 2,
         "piece_layout": {
@@ -59,52 +62,101 @@
             [
               0,
               0,
-              120,
-              60
+              60,
+              120
             ],
             [
+              60,
               0,
               60,
-              60,
-              60
-            ],
-            [
-              60,
-              60,
-              60,
-              60
+              120
             ]
           ]
         },
-        "correct_answer_speak": "Yes! You shaded one half of the shape.",
-        "wrong_answer_speak": "Half the total area should be colored.",
-        "increase_xp_on_correct_answer": 10,
-        "wrong_answer_speak_too_little": "Half the total area should be colored.",
-        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
         "task": "Tap pieces until 1/2 of the shape is colored.",
-        "hint_speak": "Half the total area—not necessarily half the pieces.",
+        "hint_speak": "Are both pieces the same size?",
+        "correct_answer_speak": "Great! You shaded 1/2.",
+        "wrong_answer_speak": "Not yet. Shade 1/2 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 1/2 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 1/2 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
         "get_help": {
           "type": "widget_interaction",
           "steps": [
             {
               "events": [
-                { "type": "clear" },
-                { "type": "highlight", "indices": [0, 1, 2], "color": "#9eb4bc" }
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1
+                  ],
+                  "color": "#9eb4bc"
+                }
               ]
             },
             {
               "speak": [
-                "Three pieces make the whole. One half means half of the total area."
+                "This square is one whole.",
+                "It has 2 pieces."
               ]
             },
             {
               "events": [
-                { "type": "highlight", "indices": [0], "color": "#d9482b" }
+                {
+                  "type": "line",
+                  "from": [
+                    60,
+                    0
+                  ],
+                  "to": [
+                    60,
+                    120
+                  ],
+                  "color": "#e08a00"
+                }
               ]
             },
             {
               "speak": [
-                "The wide top piece alone is exactly one half. Select it and tap Check."
+                "This line cuts the square in the middle."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from_index": 0,
+                  "to_index": 1,
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Both pieces are the same size, so each is one half."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Shade 1 of the 2 equal pieces. That is 1/2.",
+                "Tap Try again, then shade one equal piece and check."
               ]
             }
           ]
@@ -116,486 +168,15 @@
   {
     "type": "widget_question",
     "speak": [
-      "Same fraction, different layouts.",
-      "Rows can split a shape into equal horizontal strips."
+      "A triangle made of small triangles.",
+      "Shade half of it."
     ],
     "widget": {
       "id": "SimpleShapeFractionV1",
       "config": {
-        "title": "Rows",
+        "title": "Big triangle",
         "target_numerator": 1,
         "target_denominator": 2,
-        "piece_layout": {
-          "type": "rects",
-          "rects": [
-            [
-              0,
-              0,
-              120,
-              40
-            ],
-            [
-              0,
-              40,
-              60,
-              40
-            ],
-            [
-              60,
-              40,
-              60,
-              40
-            ],
-            [
-              0,
-              80,
-              120,
-              40
-            ]
-          ]
-        },
-        "correct_answer_speak": "Nice! Half the area is shaded.",
-        "wrong_answer_speak": "Color until half of the whole shape is covered.",
-        "increase_xp_on_correct_answer": 10,
-        "wrong_answer_speak_too_little": "Color until half of the whole shape is covered.",
-        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
-        "task": "Tap pieces until 1/2 of the shape is colored.",
-        "hint_speak": "Combine the two middle strips—same area as the big strips.",
-        "get_help": {
-          "type": "widget_interaction",
-          "steps": [
-            {
-              "events": [
-                { "type": "clear" },
-                { "type": "highlight", "indices": [1, 2], "color": "#d9482b" }
-              ]
-            },
-            {
-              "speak": [
-                "These two middle pieces together cover exactly half the shape."
-              ]
-            },
-            {
-              "events": [
-                { "type": "select", "indices": [1, 2] }
-              ]
-            },
-            {
-              "speak": [
-                "I selected them for you. Tap Check when you're ready."
-              ]
-            }
-          ]
-        },
-        "continue_label": "Next"
-      }
-    }
-  },
-  {
-    "type": "widget_question",
-    "speak": [
-      "Smaller pieces mean larger denominators.",
-      "Three eighths means three parts out of eight equal parts."
-    ],
-    "widget": {
-      "id": "SelectBoolean",
-      "config": {
-        "question": "Is 3/8 less than 1/2?",
-        "answer": true,
-        "correct_answer_speak": "Yes! Three eighths is less than four eighths, which is one half.",
-        "wrong_answer_speak": "One half is 4/8. Three eighths is smaller.",
-        "increase_xp_on_correct_answer": 10
-      }
-    }
-  },
-  {
-    "type": "widget_question",
-    "speak": [
-      "Color three eighths of this shape."
-    ],
-    "widget": {
-      "id": "SimpleShapeFractionV1",
-      "config": {
-        "title": "Columns",
-        "target_numerator": 3,
-        "target_denominator": 8,
-        "piece_layout": {
-          "type": "rects",
-          "rects": [
-            [
-              0,
-              0,
-              30,
-              120
-            ],
-            [
-              30,
-              0,
-              30,
-              60
-            ],
-            [
-              30,
-              60,
-              30,
-              60
-            ],
-            [
-              60,
-              0,
-              30,
-              120
-            ],
-            [
-              90,
-              0,
-              30,
-              60
-            ],
-            [
-              90,
-              60,
-              30,
-              60
-            ]
-          ]
-        },
-        "correct_answer_speak": "Correct! Three eighths of the area.",
-        "wrong_answer_speak": "Shade three equal parts out of eight.",
-        "increase_xp_on_correct_answer": 12,
-        "wrong_answer_speak_too_little": "Shade three equal parts out of eight.",
-        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
-        "task": "Tap pieces until 3/8 of the shape is colored.",
-        "hint_speak": "Count eight equal parts by area, then shade three.",
-        "get_help": {
-          "type": "widget_interaction",
-          "steps": [
-            {
-              "events": [
-                { "type": "clear" },
-                { "type": "highlight", "indices": [0, 1, 2, 3, 4, 5], "color": "#9eb4bc" }
-              ]
-            },
-            {
-              "speak": [
-                "Six columns split the shape into parts of different widths. Think in eighths of the total area."
-              ]
-            },
-            {
-              "events": [
-                { "type": "highlight", "indices": [0, 1], "color": "#2e9e5b" }
-              ]
-            },
-            {
-              "speak": [
-                "This tall column plus the square under it is three eighths. Try those two pieces."
-              ]
-            }
-          ]
-        },
-        "continue_label": "Next"
-      }
-    }
-  },
-  {
-    "type": "widget_question",
-    "speak": [
-      "Diagonal cuts can make equal triangles.",
-      "Count area, not just the number of skinny pieces."
-    ],
-    "widget": {
-      "id": "SimpleShapeFractionV1",
-      "config": {
-        "title": "Diagonals",
-        "target_numerator": 3,
-        "target_denominator": 4,
-        "piece_layout": {
-          "type": "polygons",
-          "polygons": [
-            [
-              [
-                0,
-                0
-              ],
-              [
-                120,
-                0
-              ],
-              [
-                60,
-                60
-              ]
-            ],
-            [
-              [
-                120,
-                0
-              ],
-              [
-                120,
-                120
-              ],
-              [
-                60,
-                60
-              ]
-            ],
-            [
-              [
-                120,
-                120
-              ],
-              [
-                0,
-                120
-              ],
-              [
-                60,
-                60
-              ]
-            ],
-            [
-              [
-                0,
-                120
-              ],
-              [
-                0,
-                0
-              ],
-              [
-                60,
-                60
-              ]
-            ]
-          ]
-        },
-        "correct_answer_speak": "Great! Three quarters of the square.",
-        "wrong_answer_speak": "Shade three of the four equal triangles.",
-        "increase_xp_on_correct_answer": 12,
-        "wrong_answer_speak_too_little": "Shade three of the four equal triangles.",
-        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
-        "task": "Tap pieces until 3/4 of the shape is colored.",
-        "hint_speak": "Four equal triangles—color three of them.",
-        "get_help": {
-          "type": "widget_interaction",
-          "steps": [
-            {
-              "events": [
-                { "type": "clear" },
-                { "type": "highlight", "indices": [0, 1, 2, 3], "color": "#9eb4bc" }
-              ]
-            },
-            {
-              "speak": [
-                "Four equal triangles meet in the center. Three fourths means three of these triangles."
-              ]
-            },
-            {
-              "events": [
-                { "type": "select", "indices": [0, 1, 2] }
-              ]
-            },
-            {
-              "speak": [
-                "Here are three triangles. Tap Check to confirm."
-              ]
-            }
-          ]
-        },
-        "continue_label": "Next"
-      }
-    }
-  },
-  {
-    "type": "widget_question",
-    "speak": [
-      "On a circle, equal slices mean equal angles.",
-      "Color three eighths of the pizza."
-    ],
-    "widget": {
-      "id": "SimpleShapeFractionV1",
-      "config": {
-        "title": "Pizza",
-        "target_numerator": 3,
-        "target_denominator": 8,
-        "piece_layout": {
-          "type": "circle",
-          "sizes": [
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1,
-            1
-          ]
-        },
-        "correct_answer_speak": "Yum! Three slices out of eight.",
-        "wrong_answer_speak": "Select three equal slices.",
-        "increase_xp_on_correct_answer": 12,
-        "wrong_answer_speak_too_little": "Select three equal slices.",
-        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
-        "task": "Tap pieces until 3/8 of the shape is colored.",
-        "hint_speak": "Pick any three of the eight equal slices.",
-        "get_help": {
-          "type": "widget_interaction",
-          "steps": [
-            {
-              "events": [
-                { "type": "clear" },
-                { "type": "highlight", "indices": [0, 1, 2, 3, 4, 5, 6, 7], "color": "#9eb4bc" }
-              ]
-            },
-            {
-              "speak": [
-                "Eight equal slices. Three eighths means any three slices."
-              ]
-            },
-            {
-              "events": [
-                { "type": "select", "indices": [0, 1, 2] }
-              ]
-            },
-            {
-              "speak": [
-                "Three slices are selected. Tap Check."
-              ]
-            }
-          ]
-        },
-        "continue_label": "Next"
-      }
-    }
-  },
-  {
-    "type": "widget_question",
-    "speak": [
-      "Sometimes slices look different but represent the same fraction of area.",
-      "Five eighths is about total shaded area, not slice count alone."
-    ],
-    "widget": {
-      "id": "SimpleShapeFractionV1",
-      "config": {
-        "title": "Uneven slices",
-        "target_numerator": 5,
-        "target_denominator": 8,
-        "piece_layout": {
-          "type": "circle",
-          "sizes": [
-            4,
-            2,
-            1,
-            1
-          ]
-        },
-        "correct_answer_speak": "Correct! Five eighths of the total area.",
-        "wrong_answer_speak": "Match five eighths of the circle's area.",
-        "increase_xp_on_correct_answer": 14,
-        "wrong_answer_speak_too_little": "Match five eighths of the circle's area.",
-        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
-        "task": "Tap pieces until 5/8 of the shape is colored.",
-        "hint_speak": "Big slices count as more than one eighth.",
-        "get_help": {
-          "type": "widget_interaction",
-          "steps": [
-            {
-              "events": [
-                { "type": "clear" },
-                { "type": "highlight", "indices": [0], "color": "#d9482b" }
-              ]
-            },
-            {
-              "speak": [
-                "The largest slice is four eighths of the whole pizza by itself."
-              ]
-            },
-            {
-              "events": [
-                { "type": "highlight", "indices": [2], "color": "#2e9e5b" }
-              ]
-            },
-            {
-              "speak": [
-                "Add one small slice for one more eighth. That makes five eighths."
-              ]
-            },
-            {
-              "events": [
-                { "type": "select", "indices": [0, 2] }
-              ]
-            }
-          ]
-        },
-        "continue_label": "Next"
-      }
-    }
-  },
-  {
-    "type": "widget_question",
-    "speak": [
-      "A regular hexagon splits into six equal triangles.",
-      "Color one third of it."
-    ],
-    "widget": {
-      "id": "SimpleShapeFractionV1",
-      "config": {
-        "title": "Hexagon",
-        "target_numerator": 1,
-        "target_denominator": 3,
-        "piece_layout": {
-          "type": "hexagon"
-        },
-        "correct_answer_speak": "Yes! One third of the hexagon.",
-        "wrong_answer_speak": "Shade two of the six equal triangles—that's one third.",
-        "increase_xp_on_correct_answer": 12,
-        "wrong_answer_speak_too_little": "Shade two of the six equal triangles—that's one third.",
-        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
-        "task": "Tap pieces until 1/3 of the shape is colored.",
-        "hint_speak": "Two of the six equal triangles make one third.",
-        "get_help": {
-          "type": "widget_interaction",
-          "steps": [
-            {
-              "events": [
-                { "type": "clear" },
-                { "type": "highlight", "indices": [0, 1, 2, 3, 4, 5], "color": "#9eb4bc" }
-              ]
-            },
-            {
-              "speak": [
-                "Six equal triangles. One third of the hexagon is two triangles."
-              ]
-            },
-            {
-              "events": [
-                { "type": "select", "indices": [0, 1] }
-              ]
-            },
-            {
-              "speak": [
-                "Two triangles are one third. Tap Check."
-              ]
-            }
-          ]
-        },
-        "continue_label": "Next"
-      }
-    }
-  },
-  {
-    "type": "widget_question",
-    "speak": [
-      "Triangles can tile a shape too.",
-      "Color three fourths."
-    ],
-    "widget": {
-      "id": "SimpleShapeFractionV1",
-      "config": {
-        "title": "Triangles",
-        "target_numerator": 3,
-        "target_denominator": 4,
         "piece_layout": {
           "type": "polygons",
           "polygons": [
@@ -657,35 +238,93 @@
             ]
           ]
         },
-        "correct_answer_speak": "Well done! Three fourths colored.",
-        "wrong_answer_speak": "Shade three of the four regions.",
+        "task": "Tap pieces until 1/2 of the shape is colored.",
+        "hint_speak": "Half means 2 equal groups.",
+        "correct_answer_speak": "Great! You shaded 1/2.",
+        "wrong_answer_speak": "Not yet. Shade 1/2 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 1/2 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 1/2 of the whole shape. That is too much.",
         "increase_xp_on_correct_answer": 12,
-        "wrong_answer_speak_too_little": "Shade three of the four regions.",
-        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
-        "task": "Tap pieces until 3/4 of the shape is colored.",
-        "hint_speak": "Shade three of the four regions.",
         "get_help": {
           "type": "widget_interaction",
           "steps": [
             {
               "events": [
-                { "type": "clear" },
-                { "type": "highlight", "indices": [0, 1, 2, 3], "color": "#9eb4bc" }
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  "color": "#9eb4bc"
+                }
               ]
             },
             {
               "speak": [
-                "Four regions make the whole. Three fourths means three regions by area."
+                "The big triangle has 4 equal small triangles."
               ]
             },
             {
               "events": [
-                { "type": "select", "indices": [0, 1, 3] }
+                {
+                  "type": "arrow",
+                  "from_index": 0,
+                  "to_index": 3,
+                  "color": "#2e9e5b"
+                },
+                {
+                  "type": "arrow",
+                  "from_index": 1,
+                  "to_index": 2,
+                  "color": "#2e9e5b"
+                }
               ]
             },
             {
               "speak": [
-                "These three regions cover three fourths. Tap Check."
+                "Make 2 equal groups. Each group has 2 triangles."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This is 1 part, or 1/4."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Shade 2 of the 4 equal parts. That is 1/2. It is 2/4.",
+                "Tap Try again and shade two window panes."
               ]
             }
           ]
@@ -697,49 +336,160 @@
   {
     "type": "widget_question",
     "speak": [
-      "A grid is like a chocolate bar.",
-      "Color five twelfths."
+      "This shape is a trapezoid.",
+      "Shade two thirds."
     ],
     "widget": {
       "id": "SimpleShapeFractionV1",
       "config": {
-        "title": "Chocolate grid",
-        "target_numerator": 5,
-        "target_denominator": 12,
+        "title": "Trapezoid",
+        "target_numerator": 2,
+        "target_denominator": 3,
         "piece_layout": {
-          "type": "grid",
-          "cols": 4,
-          "rows": 3
+          "type": "polygons",
+          "polygons": [
+            [
+              [
+                0,
+                86
+              ],
+              [
+                60,
+                86
+              ],
+              [
+                30,
+                34
+              ]
+            ],
+            [
+              [
+                30,
+                34
+              ],
+              [
+                90,
+                34
+              ],
+              [
+                60,
+                86
+              ]
+            ],
+            [
+              [
+                60,
+                86
+              ],
+              [
+                120,
+                86
+              ],
+              [
+                90,
+                34
+              ]
+            ]
+          ]
         },
-        "correct_answer_speak": "Correct! Five cells out of twelve.",
-        "wrong_answer_speak": "Shade five of the twelve equal squares.",
+        "task": "Tap pieces until 2/3 of the shape is colored.",
+        "hint_speak": "What does the bottom number tell you?",
+        "correct_answer_speak": "Great! You shaded 2/3.",
+        "wrong_answer_speak": "Not yet. Shade 2/3 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 2/3 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 2/3 of the whole shape. That is too much.",
         "increase_xp_on_correct_answer": 12,
-        "wrong_answer_speak_too_little": "Shade five of the twelve equal squares.",
-        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
-        "task": "Tap pieces until 5/12 of the shape is colored.",
-        "hint_speak": "Twelve equal squares—shade any five cells.",
         "get_help": {
           "type": "widget_interaction",
           "steps": [
             {
               "events": [
-                { "type": "clear" },
-                { "type": "highlight", "indices": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], "color": "#9eb4bc" }
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "color": "#9eb4bc"
+                }
               ]
             },
             {
               "speak": [
-                "Twelve equal squares. Five twelfths means any five cells."
+                "The trapezoid has 3 equal triangles."
               ]
             },
             {
               "events": [
-                { "type": "select", "indices": [0, 1, 2, 3, 4] }
+                {
+                  "type": "line",
+                  "from": [
+                    30,
+                    34
+                  ],
+                  "to": [
+                    60,
+                    86
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    90,
+                    34
+                  ],
+                  "to": [
+                    60,
+                    86
+                  ],
+                  "color": "#e08a00"
+                }
               ]
             },
             {
               "speak": [
-                "Five squares are selected. Tap Check."
+                "These lines cut it into 3 equal parts."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This is 1 part, or 1/3."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Shade 2 of the 3 equal parts. That is 2/3.",
+                "Tap Try again and color two of the three stripes."
               ]
             }
           ]
@@ -751,14 +501,998 @@
   {
     "type": "widget_question",
     "speak": [
-      "Final challenge: a diamond made of triangles.",
-      "Then we'll check what you've learned about denominators."
+      "Here is a pentagon with 5 sides.",
+      "Shade two fifths."
     ],
     "widget": {
       "id": "SimpleShapeFractionV1",
       "config": {
-        "title": "Diamond",
+        "title": "Pentagon",
+        "target_numerator": 2,
+        "target_denominator": 5,
+        "piece_layout": {
+          "type": "polygons",
+          "polygons": [
+            [
+              [
+                60,
+                6
+              ],
+              [
+                115.16,
+                46.08
+              ],
+              [
+                60,
+                64
+              ]
+            ],
+            [
+              [
+                115.16,
+                46.08
+              ],
+              [
+                94.09,
+                110.92
+              ],
+              [
+                60,
+                64
+              ]
+            ],
+            [
+              [
+                94.09,
+                110.92
+              ],
+              [
+                25.91,
+                110.92
+              ],
+              [
+                60,
+                64
+              ]
+            ],
+            [
+              [
+                25.91,
+                110.92
+              ],
+              [
+                4.84,
+                46.08
+              ],
+              [
+                60,
+                64
+              ]
+            ],
+            [
+              [
+                4.84,
+                46.08
+              ],
+              [
+                60,
+                6
+              ],
+              [
+                60,
+                64
+              ]
+            ]
+          ]
+        },
+        "task": "Tap pieces until 2/5 of the shape is colored.",
+        "hint_speak": "Count all the triangles.",
+        "correct_answer_speak": "Great! You shaded 2/5.",
+        "wrong_answer_speak": "Not yet. Shade 2/5 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 2/5 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 2/5 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "color": "#9eb4bc"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The pentagon has 5 equal triangles from its center."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from_index": 0,
+                  "to_index": 1,
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Each triangle is the same size. So each is one fifth."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This is 1 part, or 1/5."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Shade 2 of the 5 equal parts. That is 2/5.",
+                "Tap Try again and shade two fifths of the flag."
+              ]
+            }
+          ]
+        },
+        "continue_label": "Next"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Now try a hexagon.",
+      "Shade half of it."
+    ],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Hexagon",
+        "target_numerator": 1,
+        "target_denominator": 2,
+        "piece_layout": {
+          "type": "hexagon"
+        },
+        "task": "Tap pieces until 1/2 of the shape is colored.",
+        "hint_speak": "Split the triangles into 2 equal groups.",
+        "correct_answer_speak": "Great! You shaded 1/2.",
+        "wrong_answer_speak": "Not yet. Shade 1/2 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 1/2 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 1/2 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5
+                  ],
+                  "color": "#9eb4bc"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The hexagon has 6 equal triangles."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from_index": 0,
+                  "to_index": 3,
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Half of 6 triangles is 3 triangles."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This is 1 part, or 1/6."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Shade 3 of the 6 equal parts. That is 1/2. It is 3/6.",
+                "Tap Try again and shade three equal sixths."
+              ]
+            }
+          ]
+        },
+        "continue_label": "Next"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "This is an octagon with 8 sides.",
+      "Shade five eighths."
+    ],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Octagon",
         "target_numerator": 5,
+        "target_denominator": 8,
+        "piece_layout": {
+          "type": "polygons",
+          "polygons": [
+            [
+              [
+                35.15,
+                0
+              ],
+              [
+                84.85,
+                0
+              ],
+              [
+                60,
+                60
+              ]
+            ],
+            [
+              [
+                84.85,
+                0
+              ],
+              [
+                120,
+                35.15
+              ],
+              [
+                60,
+                60
+              ]
+            ],
+            [
+              [
+                120,
+                35.15
+              ],
+              [
+                120,
+                84.85
+              ],
+              [
+                60,
+                60
+              ]
+            ],
+            [
+              [
+                120,
+                84.85
+              ],
+              [
+                84.85,
+                120
+              ],
+              [
+                60,
+                60
+              ]
+            ],
+            [
+              [
+                84.85,
+                120
+              ],
+              [
+                35.15,
+                120
+              ],
+              [
+                60,
+                60
+              ]
+            ],
+            [
+              [
+                35.15,
+                120
+              ],
+              [
+                0,
+                84.85
+              ],
+              [
+                60,
+                60
+              ]
+            ],
+            [
+              [
+                0,
+                84.85
+              ],
+              [
+                0,
+                35.15
+              ],
+              [
+                60,
+                60
+              ]
+            ],
+            [
+              [
+                0,
+                35.15
+              ],
+              [
+                35.15,
+                0
+              ],
+              [
+                60,
+                60
+              ]
+            ]
+          ]
+        },
+        "task": "Tap pieces until 5/8 of the shape is colored.",
+        "hint_speak": "Count the triangles you need.",
+        "correct_answer_speak": "Great! You shaded 5/8.",
+        "wrong_answer_speak": "Not yet. Shade 5/8 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 5/8 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 5/8 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ],
+                  "color": "#9eb4bc"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The octagon has 8 equal triangles."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "line",
+                  "from": [
+                    35.15,
+                    0
+                  ],
+                  "to": [
+                    84.85,
+                    120
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    84.85,
+                    0
+                  ],
+                  "to": [
+                    35.15,
+                    120
+                  ],
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Every triangle is one eighth of the shape."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This is 1 part, or 1/8."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Shade 5 of the 8 equal parts. That is 5/8.",
+                "Tap Try again and pick five of the eight slices."
+              ]
+            }
+          ]
+        },
+        "continue_label": "Next"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "This shape is a parallelogram.",
+      "Shade three fourths."
+    ],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Slanted strips",
+        "target_numerator": 3,
+        "target_denominator": 4,
+        "piece_layout": {
+          "type": "polygons",
+          "polygons": [
+            [
+              [
+                20,
+                20
+              ],
+              [
+                45,
+                20
+              ],
+              [
+                25,
+                100
+              ],
+              [
+                0,
+                100
+              ]
+            ],
+            [
+              [
+                45,
+                20
+              ],
+              [
+                70,
+                20
+              ],
+              [
+                50,
+                100
+              ],
+              [
+                25,
+                100
+              ]
+            ],
+            [
+              [
+                70,
+                20
+              ],
+              [
+                95,
+                20
+              ],
+              [
+                75,
+                100
+              ],
+              [
+                50,
+                100
+              ]
+            ],
+            [
+              [
+                95,
+                20
+              ],
+              [
+                120,
+                20
+              ],
+              [
+                100,
+                100
+              ],
+              [
+                75,
+                100
+              ]
+            ]
+          ]
+        },
+        "task": "Tap pieces until 3/4 of the shape is colored.",
+        "hint_speak": "Count the strips.",
+        "correct_answer_speak": "Great! You shaded 3/4.",
+        "wrong_answer_speak": "Not yet. Shade 3/4 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 3/4 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 3/4 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  "color": "#9eb4bc"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "It has 4 slanted strips of equal size."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "arrow",
+                  "from_index": 0,
+                  "to_index": 3,
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Slanted parts are still equal if they are the same size."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This is 1 part, or 1/4."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Shade 3 of the 4 equal parts. That is 3/4.",
+                "Tap Try again and shade three of the four triangles."
+              ]
+            }
+          ]
+        },
+        "continue_label": "Next"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "A wheel with many slices.",
+      "Shade seven tenths."
+    ],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Ten slices",
+        "target_numerator": 7,
+        "target_denominator": 10,
+        "piece_layout": {
+          "type": "circle",
+          "sizes": [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "task": "Tap pieces until 7/10 of the shape is colored.",
+        "hint_speak": "Look at the top number.",
+        "correct_answer_speak": "Great! You shaded 7/10.",
+        "wrong_answer_speak": "Not yet. Shade 7/10 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 7/10 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 7/10 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9
+                  ],
+                  "color": "#9eb4bc"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The circle has 10 equal slices."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "line",
+                  "from": [
+                    60,
+                    60
+                  ],
+                  "to": [
+                    60,
+                    0
+                  ],
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Every slice has the same size. Each one is 1/10."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This is 1 part, or 1/10."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Shade 7 of the 10 equal parts. That is 7/10.",
+                "Tap Try again and shade seven tenths of the bar."
+              ]
+            }
+          ]
+        },
+        "continue_label": "Next"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Now the pieces are not all the same.",
+      "Shade three fourths."
+    ],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Mixed pieces",
+        "target_numerator": 3,
+        "target_denominator": 4,
+        "piece_layout": {
+          "type": "rects",
+          "rects": [
+            [
+              0,
+              0,
+              60,
+              120
+            ],
+            [
+              60,
+              0,
+              60,
+              60
+            ],
+            [
+              60,
+              60,
+              60,
+              60
+            ]
+          ]
+        },
+        "task": "Tap pieces until 3/4 of the shape is colored.",
+        "hint_speak": "Imagine cutting the tall piece.",
+        "correct_answer_speak": "Great! You shaded 3/4.",
+        "wrong_answer_speak": "Not yet. Shade 3/4 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 3/4 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 3/4 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2
+                  ],
+                  "color": "#9eb4bc"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "There is one tall piece and two small squares."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "line",
+                  "from": [
+                    0,
+                    60
+                  ],
+                  "to": [
+                    60,
+                    60
+                  ],
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Cut the tall piece in two. Now we see 4 equal squares."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The tall piece is worth 2 squares."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    1
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "We need 3 squares, so add 1 small square."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The tall piece and one small square make 3/4.",
+                "Tap Try again—tall piece plus one small square."
+              ]
+            }
+          ]
+        },
+        "continue_label": "Next"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "These triangles come in two sizes.",
+      "Shade three eighths."
+    ],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Triangle puzzle",
+        "target_numerator": 3,
         "target_denominator": 8,
         "piece_layout": {
           "type": "polygons",
@@ -769,32 +1503,18 @@
                 0
               ],
               [
-                60,
-                0
-              ],
-              [
-                0,
-                60
-              ]
-            ],
-            [
-              [
-                60,
-                0
-              ],
-              [
                 120,
                 0
               ],
               [
-                120,
+                60,
                 60
               ]
             ],
             [
               [
                 120,
-                60
+                0
               ],
               [
                 120,
@@ -802,30 +1522,30 @@
               ],
               [
                 60,
-                120
-              ]
-            ],
-            [
-              [
-                60,
-                120
-              ],
-              [
-                0,
-                120
-              ],
-              [
-                0,
                 60
               ]
             ],
             [
               [
+                0,
+                120
+              ],
+              [
                 60,
+                60
+              ],
+              [
+                120,
+                120
+              ]
+            ],
+            [
+              [
+                0,
                 0
               ],
               [
-                120,
+                60,
                 60
               ],
               [
@@ -839,50 +1559,640 @@
                 60
               ],
               [
-                120,
+                60,
                 60
               ],
               [
-                60,
+                0,
                 120
               ]
             ]
           ]
         },
-        "correct_answer_speak": "Amazing shape work!",
-        "wrong_answer_speak": "Shade five eighths of the total area.",
-        "increase_xp_on_correct_answer": 16,
-        "wrong_answer_speak_too_little": "Shade five eighths of the total area.",
-        "wrong_answer_speak_too_much": "Not quite. You shaded more than the target fraction.",
-        "task": "Tap pieces until 5/8 of the shape is colored.",
-        "hint_speak": "Use the two big center triangles plus one corner.",
+        "task": "Tap pieces until 3/8 of the shape is colored.",
+        "hint_speak": "Compare a big triangle with a small one.",
+        "correct_answer_speak": "Great! You shaded 3/8.",
+        "wrong_answer_speak": "Not yet. Shade 3/8 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 3/8 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 3/8 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
         "get_help": {
           "type": "widget_interaction",
           "steps": [
             {
               "events": [
-                { "type": "clear" },
-                { "type": "highlight", "indices": [4, 5], "color": "#d9482b" }
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "color": "#9eb4bc"
+                }
               ]
             },
             {
               "speak": [
-                "The two large triangles in the middle are half the diamond—four eighths together."
+                "There are 3 big triangles and 2 small ones."
               ]
             },
             {
               "events": [
-                { "type": "highlight", "indices": [0], "color": "#2e9e5b" }
+                {
+                  "type": "line",
+                  "from": [
+                    60,
+                    60
+                  ],
+                  "to": [
+                    120,
+                    60
+                  ],
+                  "color": "#e08a00"
+                }
               ]
             },
             {
               "speak": [
-                "Add one small corner triangle for one more eighth. Five eighths total."
+                "A big triangle can be cut into 2 small ones."
               ]
             },
             {
               "events": [
-                { "type": "select", "indices": [4, 5, 0] }
+                {
+                  "type": "highlight",
+                  "indices": [
+                    3
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "A small triangle is 1/8 of the square."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "A big triangle is 2/8. Add 1/8 to get 3/8."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "One big and one small triangle make 3/8.",
+                "Tap Try again with one large and one small triangle."
+              ]
+            }
+          ]
+        },
+        "continue_label": "Next"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "Every strip has its own width.",
+      "Shade seven twelfths."
+    ],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Uneven strips",
+        "target_numerator": 7,
+        "target_denominator": 12,
+        "piece_layout": {
+          "type": "rects",
+          "rects": [
+            [
+              0,
+              0,
+              10,
+              120
+            ],
+            [
+              10,
+              0,
+              20,
+              120
+            ],
+            [
+              30,
+              0,
+              30,
+              120
+            ],
+            [
+              60,
+              0,
+              40,
+              120
+            ],
+            [
+              100,
+              0,
+              20,
+              120
+            ]
+          ]
+        },
+        "task": "Tap pieces until 7/12 of the shape is colored.",
+        "hint_speak": "Use the thinnest strip to measure.",
+        "correct_answer_speak": "Great! You shaded 7/12.",
+        "wrong_answer_speak": "Not yet. Shade 7/12 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 7/12 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 7/12 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "color": "#9eb4bc"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "These 5 strips have different widths."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "line",
+                  "from": [
+                    20,
+                    0
+                  ],
+                  "to": [
+                    20,
+                    120
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    40,
+                    0
+                  ],
+                  "to": [
+                    40,
+                    120
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    50,
+                    0
+                  ],
+                  "to": [
+                    50,
+                    120
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    70,
+                    0
+                  ],
+                  "to": [
+                    70,
+                    120
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    80,
+                    0
+                  ],
+                  "to": [
+                    80,
+                    120
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    90,
+                    0
+                  ],
+                  "to": [
+                    90,
+                    120
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    110,
+                    0
+                  ],
+                  "to": [
+                    110,
+                    120
+                  ],
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Cut every strip to the width of the thinnest one. We get 12 equal parts."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    2
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This strip is worth 3 parts."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    3
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This one is worth 4 parts. 3 and 4 make 7."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    2,
+                    3
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "These two strips make 7/12.",
+                "Tap Try again using those two horizontal strips."
+              ]
+            }
+          ]
+        },
+        "continue_label": "Next"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "The bar has many squares.",
+      "Shade two thirds."
+    ],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Chocolate bar",
+        "target_numerator": 2,
+        "target_denominator": 3,
+        "piece_layout": {
+          "type": "grid",
+          "cols": 4,
+          "rows": 3
+        },
+        "task": "Tap pieces until 2/3 of the shape is colored.",
+        "hint_speak": "Look at the rows.",
+        "correct_answer_speak": "Great! You shaded 2/3.",
+        "wrong_answer_speak": "Not yet. Shade 2/3 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 2/3 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 2/3 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11
+                  ],
+                  "color": "#9eb4bc"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This bar has 3 rows of 4 squares. That is 12 squares."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "line",
+                  "from": [
+                    0,
+                    40
+                  ],
+                  "to": [
+                    120,
+                    40
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    0,
+                    80
+                  ],
+                  "to": [
+                    120,
+                    80
+                  ],
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The 3 rows are equal. Each row is 1/3."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This is one third."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    4,
+                    5,
+                    6,
+                    7
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "One more row makes two thirds."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "8 squares out of 12 is the same as 2/3.",
+                "Tap Try again and shade eight of the twelve squares."
+              ]
+            }
+          ]
+        },
+        "continue_label": "Next"
+      }
+    }
+  },
+  {
+    "type": "widget_question",
+    "speak": [
+      "These slices are all mixed up.",
+      "Shade five twelfths."
+    ],
+    "widget": {
+      "id": "SimpleShapeFractionV1",
+      "config": {
+        "title": "Tricky pizza",
+        "target_numerator": 5,
+        "target_denominator": 12,
+        "piece_layout": {
+          "type": "circle",
+          "sizes": [
+            4,
+            3,
+            2,
+            2,
+            1
+          ]
+        },
+        "task": "Tap pieces until 5/12 of the shape is colored.",
+        "hint_speak": "Measure with the smallest slice.",
+        "correct_answer_speak": "Great! You shaded 5/12.",
+        "wrong_answer_speak": "Not yet. Shade 5/12 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 5/12 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 5/12 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4
+                  ],
+                  "color": "#9eb4bc"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The pizza has 5 slices of different sizes."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    4
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The smallest slice is 1/12 of the pizza."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    1
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This slice is as big as 3 small ones, so it is 3/12."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    2
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This slice is 2/12. 3 and 2 make 5."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    1,
+                    2
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "These two slices make 5/12.",
+                "Tap Try again with those two pizza slices."
               ]
             }
           ]
@@ -895,17 +2205,244 @@
     "last_step": true,
     "type": "widget_question",
     "speak": [
-      "Great job on shapes!",
-      "Remember: equal parts make fractions fair."
+      "Here is the final challenge.",
+      "Shade seven sixteenths."
     ],
     "widget": {
-      "id": "SelectBoolean",
+      "id": "SimpleShapeFractionV1",
       "config": {
-        "question": "To represent 1/2, must the two parts of a shape have equal area?",
-        "answer": true,
-        "correct_answer_speak": "Yes! Halves means two equal parts.",
-        "wrong_answer_speak": "One half only makes sense when the two parts are equal.",
-        "increase_xp_on_correct_answer": 10,
+        "title": "Master challenge",
+        "target_numerator": 7,
+        "target_denominator": 16,
+        "piece_layout": {
+          "type": "rects",
+          "rects": [
+            [
+              0,
+              0,
+              60,
+              60
+            ],
+            [
+              60,
+              0,
+              60,
+              30
+            ],
+            [
+              60,
+              30,
+              60,
+              30
+            ],
+            [
+              0,
+              60,
+              30,
+              60
+            ],
+            [
+              30,
+              60,
+              30,
+              60
+            ],
+            [
+              60,
+              60,
+              30,
+              30
+            ],
+            [
+              90,
+              60,
+              30,
+              30
+            ],
+            [
+              60,
+              90,
+              60,
+              30
+            ]
+          ]
+        },
+        "task": "Tap pieces until 7/16 of the shape is colored.",
+        "hint_speak": "Use the tiny square to measure.",
+        "correct_answer_speak": "Great! You shaded 7/16.",
+        "wrong_answer_speak": "Not yet. Shade 7/16 of the whole shape.",
+        "wrong_answer_speak_too_little": "Not yet. Shade 7/16 of the whole shape. Add more.",
+        "wrong_answer_speak_too_much": "Not yet. Shade 7/16 of the whole shape. That is too much.",
+        "increase_xp_on_correct_answer": 12,
+        "get_help": {
+          "type": "widget_interaction",
+          "steps": [
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7
+                  ],
+                  "color": "#9eb4bc"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This square has pieces of three sizes."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "line",
+                  "from": [
+                    30,
+                    0
+                  ],
+                  "to": [
+                    30,
+                    60
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    0,
+                    30
+                  ],
+                  "to": [
+                    60,
+                    30
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    90,
+                    0
+                  ],
+                  "to": [
+                    90,
+                    60
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    0,
+                    90
+                  ],
+                  "to": [
+                    60,
+                    90
+                  ],
+                  "color": "#e08a00"
+                },
+                {
+                  "type": "line",
+                  "from": [
+                    90,
+                    90
+                  ],
+                  "to": [
+                    90,
+                    120
+                  ],
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "Think of small squares. The whole shape holds 16 of them."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    0
+                  ],
+                  "color": "#d9482b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "The big square holds 4 small squares."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    1
+                  ],
+                  "color": "#2e9e5b"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This flat piece holds 2."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "highlight",
+                  "indices": [
+                    5
+                  ],
+                  "color": "#e08a00"
+                }
+              ]
+            },
+            {
+              "speak": [
+                "This tiny square is 1. So 4, 2 and 1 make 7."
+              ]
+            },
+            {
+              "events": [
+                {
+                  "type": "clear"
+                },
+                {
+                  "type": "select",
+                  "indices": [
+                    0,
+                    1,
+                    5
+                  ]
+                }
+              ]
+            },
+            {
+              "speak": [
+                "These three pieces make 7/16. This is one correct way.",
+                "Tap Try again—another set of pieces can still make 7/16."
+              ]
+            }
+          ]
+        },
         "continue_label": "Continue"
       }
     }
